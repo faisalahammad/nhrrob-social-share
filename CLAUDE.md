@@ -125,4 +125,5 @@ reaches it in Dependabot's next pull request.
 
 Work on a branch, open a pull request into `main`. Follow
 `.github/pull_request_template.md`. No AI tool attribution in descriptions or
-commits. Commit and push only when asked.
+commits.
+Leave the template's "AI assistance" section empty. Commit and push only when asked.

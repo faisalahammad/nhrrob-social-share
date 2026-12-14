@@ -2,6 +2,13 @@
 
 One section per working session, newest first. Decisions are in [`DECISIONS.md`](DECISIONS.md).
 
+## 2026-12-14
+
+- The pull request template has an "AI assistance" section: a contributor ticks
+  whether AI was used and names the tool and the exact model. Robin's own
+  pull requests leave it empty, and the first note in the template now only
+  rules out "Generated with" and co-author lines (DECISIONS, 2026-12-14).
+
 ## 2026-12-12
 
 ### What dev.to's editor takes (0.5.4)
