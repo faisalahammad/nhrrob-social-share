@@ -133,11 +133,18 @@ class Migration {
 			]
 		);
 
+		$failed = false;
+
 		foreach ( $ids as $id ) {
-			update_post_meta( $id, Keys::NETWORKS, Destinations::for_post( $id ) );
+			if ( false === update_post_meta( $id, Keys::NETWORKS, Destinations::for_post( $id ) ) ) {
+				$failed = true;
+			}
 		}
 
-		update_option( self::NETWORKS_DONE, time(), false );
+		// A failed write is tried again on the next admin load; the posts that got their list are skipped then.
+		if ( ! $failed ) {
+			update_option( self::NETWORKS_DONE, time(), false );
+		}
 	}
 
 	/**

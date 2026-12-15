@@ -26,7 +26,30 @@ class PostFields {
 	public function init() {
 		add_action( 'init', [ $this, 'register' ] );
 		add_action( 'enqueue_block_editor_assets', [ $this, 'enqueue' ] );
+		add_action( 'rest_after_insert_post', [ $this, 'store_empty_networks' ], 10, 2 );
 		add_filter( 'rest_prepare_post', [ $this, 'rest_networks' ], 10, 2 );
+	}
+
+	/**
+	 * WordPress 6.6's REST meta handler does not store a value that matches
+	 * the field's default, so a post sent with no networks would keep no list
+	 * and follow the rules again. Store the empty list here when it was sent,
+	 * before the response is prepared.
+	 *
+	 * @param \WP_Post         $post    Post.
+	 * @param \WP_REST_Request $request Request.
+	 * @return void
+	 */
+	public function store_empty_networks( $post, $request ) {
+		if ( 'post' !== $post->post_type || metadata_exists( 'post', $post->ID, Keys::NETWORKS ) ) {
+			return;
+		}
+
+		$meta = $request->get_param( 'meta' );
+
+		if ( is_array( $meta ) && isset( $meta[ Keys::NETWORKS ] ) && is_array( $meta[ Keys::NETWORKS ] ) && array() === $meta[ Keys::NETWORKS ] ) {
+			update_post_meta( $post->ID, Keys::NETWORKS, array() );
+		}
 	}
 
 	/**

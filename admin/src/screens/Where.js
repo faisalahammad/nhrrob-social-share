@@ -101,6 +101,7 @@ export default function Where( { state, save, saving } ) {
 							type="radio"
 							name={ P + 'where-mode' }
 							checked={ 'all' === mode }
+							disabled={ saving }
 							onChange={ () => setMode( 'all' ) }
 						/>
 						<span>
@@ -122,6 +123,7 @@ export default function Where( { state, save, saving } ) {
 							type="radio"
 							name={ P + 'where-mode' }
 							checked={ 'choose' === mode }
+							disabled={ saving }
 							onChange={ () => setMode( 'choose' ) }
 						/>
 						<span>
@@ -176,6 +178,7 @@ export default function Where( { state, save, saving } ) {
 												LABELS[ name ]
 											) }
 											value={ selected }
+											disabled={ saving }
 											onChange={ ( e ) =>
 												setRule( name, e.target.value )
 											}
@@ -224,6 +227,9 @@ export default function Where( { state, save, saving } ) {
 																	id
 																}
 																type="checkbox"
+																disabled={
+																	saving
+																}
 																checked={ rule.includes(
 																	id
 																) }

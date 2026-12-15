@@ -20,6 +20,8 @@ class MigrationTest extends TestCase {
 
 	private $terms = [];
 
+	private $fail_id = 0;
+
 	protected function setUp(): void {
 		WP_Mock::setUp();
 
@@ -74,6 +76,10 @@ class MigrationTest extends TestCase {
 		);
 		WP_Mock::userFunction( 'update_post_meta' )->andReturnUsing(
 			function ( $id, $key, $value ) {
+				if ( $id === $this->fail_id ) {
+					return false;
+				}
+
 				$this->meta[ $id ][ $key ] = $value;
 				return true;
 			}
@@ -178,6 +184,31 @@ class MigrationTest extends TestCase {
 		$this->meta[4] = [ Keys::X_TEXT => 'Later' ];
 		Migration::networks();
 		$this->assertArrayNotHasKey( Keys::NETWORKS, $this->meta[4] );
+	}
+
+	public function test_a_failed_write_leaves_the_migration_to_try_again() {
+		$this->options[ Options::OPTION ] = [
+			'hand'  => [ 'x' ],
+			'devto' => [],
+		];
+		$this->meta                       = [
+			1 => [ Keys::X_TEXT => 'Text' ],
+			2 => [ Keys::X_TEXT => 'Text' ],
+		];
+		$this->fail_id                    = 2;
+
+		Migration::networks();
+
+		$this->assertSame( [ 'linkedin', 'x' ], $this->meta[1][ Keys::NETWORKS ] );
+		$this->assertArrayNotHasKey( Keys::NETWORKS, $this->meta[2] );
+		$this->assertArrayNotHasKey( Migration::NETWORKS_DONE, $this->options );
+
+		// The next load fills only the post that was missed.
+		$this->fail_id = 0;
+		Migration::networks();
+
+		$this->assertSame( [ 'linkedin', 'x' ], $this->meta[2][ Keys::NETWORKS ] );
+		$this->assertArrayHasKey( Migration::NETWORKS_DONE, $this->options );
 	}
 
 	public function test_a_fresh_site_gives_published_posts_every_network() {

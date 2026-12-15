@@ -67,12 +67,29 @@ class Options {
 
 		// A screen or add-on from before the rules still sends the hand list and dev.to categories.
 		if ( ! isset( $values['networks'] ) && ( isset( $values['hand'] ) || isset( $values['devto'] ) ) ) {
-			$current            = self::get();
-			$values['networks'] = self::networks_from_legacy(
-				isset( $values['hand'] ) ? $values['hand'] : $current['hand'],
-				isset( $values['devto'] ) ? $values['devto'] : $current['devto'],
-				$current['networks']['linkedin']
-			);
+			$current  = self::get();
+			$networks = $current['networks'];
+
+			unset( $networks['mode'] );
+
+			if ( isset( $values['hand'] ) ) {
+				$hand = self::subset( $values['hand'], self::HAND );
+
+				foreach ( self::HAND as $network ) {
+					if ( ! in_array( $network, $hand, true ) ) {
+						$networks[ $network ] = Destinations::OFF;
+					} elseif ( Destinations::OFF === $networks[ $network ] ) {
+						$networks[ $network ] = Destinations::ALL;
+					}
+				}
+			}
+
+			if ( isset( $values['devto'] ) && Destinations::OFF !== $networks['devto'] ) {
+				$ids               = self::ids( $values['devto'] );
+				$networks['devto'] = $ids ? $ids : Destinations::ALL;
+			}
+
+			$values['networks'] = self::networks( $networks );
 		}
 
 		$saved    = get_option( self::OPTION, [] );

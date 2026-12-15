@@ -256,6 +256,28 @@ class LinksTest extends TestCase {
 		$this->assertSame( array( 'r_laravel' ), array_keys( $this->links() ) );
 	}
 
+	public function test_a_reddit_target_used_before_the_list_changed_keeps_its_link() {
+		$this->settings = $this->networks(
+			'off',
+			array(
+				'x'        => 'off',
+				'facebook' => 'off',
+				'reddit'   => 'off',
+				'medium'   => 'off',
+			)
+		);
+		$this->settings['reddit'] = array( 'r/Wordpress' );
+		$this->meta[ Keys::HAND_USED ] = array( 'reddit' => 123 );
+		$this->meta[ Keys::HAND_URL ]  = array( 'r_php' => 'https://www.reddit.com/r/PHP/comments/1/' );
+
+		$links = $this->links();
+
+		$this->assertSame( array( 'reddit', 'r_php' ), array_keys( $links ) );
+		$this->assertStringStartsWith( 'https://www.reddit.com/submit?url=', $links['reddit']['url'] );
+		$this->assertStringStartsWith( 'https://www.reddit.com/r/php/submit?url=', $links['r_php']['url'] );
+		$this->assertSame( 'Shared on r/php', $links['r_php']['done'] );
+	}
+
 	public function test_a_posts_own_list_replaces_the_settings_rules() {
 		$this->settings = $this->networks( 'all' );
 		$this->meta[ Keys::NETWORKS ] = array( 'x' );

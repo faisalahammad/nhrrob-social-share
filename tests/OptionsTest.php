@@ -171,6 +171,83 @@ class OptionsTest extends TestCase {
 		$this->assertSame( $settings, $saved );
 	}
 
+	public function test_a_partial_legacy_update_keeps_the_rules_of_other_networks() {
+		$saved = [
+			'networks' => [
+				'mode'     => 'choose',
+				'linkedin' => 'all',
+				'x'        => [ 7 ],
+				'facebook' => [ 8 ],
+				'reddit'   => 'off',
+				'medium'   => 'off',
+				'devto'    => [ 9 ],
+			],
+			'hand'     => [ 'x', 'facebook', 'devto' ],
+			'devto'    => [ 9 ],
+		];
+
+		WP_Mock::userFunction( 'get_option' )->andReturnUsing(
+			function () use ( &$saved ) {
+				return $saved;
+			}
+		);
+		WP_Mock::userFunction( 'update_option' )->andReturnUsing(
+			function ( $name, $value ) use ( &$saved ) {
+				$saved = $value;
+				return true;
+			}
+		);
+
+		$settings = Options::update( [ 'devto' => [ 10 ] ] );
+
+		$this->assertSame( 'choose', $settings['networks']['mode'] );
+		$this->assertSame( 'all', $settings['networks']['linkedin'] );
+		$this->assertSame( [ 7 ], $settings['networks']['x'] );
+		$this->assertSame( [ 8 ], $settings['networks']['facebook'] );
+		$this->assertSame( [ 10 ], $settings['networks']['devto'] );
+		$this->assertSame( 'off', $settings['networks']['reddit'] );
+
+		$settings = Options::update( [ 'hand' => [ 'x', 'devto' ] ] );
+
+		$this->assertSame( [ 7 ], $settings['networks']['x'] );
+		$this->assertSame( 'off', $settings['networks']['facebook'] );
+		$this->assertSame( [ 10 ], $settings['networks']['devto'] );
+		$this->assertSame( [ 'x', 'devto' ], $settings['hand'] );
+	}
+
+	public function test_a_networks_update_beats_the_old_keys_sent_with_it() {
+		$saved = [
+			'networks' => Options::clean( [] )['networks'],
+			'hand'     => Options::HAND,
+			'devto'    => [],
+		];
+
+		WP_Mock::userFunction( 'get_option' )->andReturnUsing(
+			function () use ( &$saved ) {
+				return $saved;
+			}
+		);
+		WP_Mock::userFunction( 'update_option' )->andReturnUsing(
+			function ( $name, $value ) use ( &$saved ) {
+				$saved = $value;
+				return true;
+			}
+		);
+
+		$settings = Options::update(
+			[
+				'networks' => [ 'mode' => 'choose', 'linkedin' => 'all', 'x' => 'off' ],
+				'hand'     => [ 'x', 'devto' ],
+				'devto'    => [ 3 ],
+			]
+		);
+
+		$this->assertSame( 'off', $settings['networks']['x'] );
+		$this->assertSame( 'all', $settings['networks']['facebook'] );
+		$this->assertSame( [ 'facebook', 'reddit', 'medium', 'devto' ], $settings['hand'] );
+		$this->assertSame( [], $settings['devto'] );
+	}
+
 	public function test_reddit_targets_are_subreddits_and_profiles() {
 		$this->assertSame(
 			[ 'r/Wordpress', 'r/ClaudeAI', 'u/nhrrob' ],

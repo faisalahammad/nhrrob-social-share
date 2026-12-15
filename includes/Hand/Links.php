@@ -62,10 +62,26 @@ class Links {
 		}
 
 		$targets = self::reddit_targets( $post->ID );
+		$reddit  = array();
 
 		foreach ( $targets ? $targets : array( '' ) as $target ) {
-			$key = $target ? str_replace( '/', '_', strtolower( $target ) ) : 'reddit';
+			$reddit[ $target ? str_replace( '/', '_', strtolower( $target ) ) : 'reddit' ] = $target;
+		}
 
+		// A target the post used or posted to before the list changed keeps its link.
+		foreach ( array_merge( array_keys( $used ), array_keys( $posted ) ) as $key ) {
+			if ( isset( $reddit[ $key ] ) ) {
+				continue;
+			}
+
+			if ( 'reddit' === $key ) {
+				$reddit[ $key ] = '';
+			} elseif ( preg_match( '/^[ru]_[a-z0-9_]+$/', $key ) ) {
+				$reddit[ $key ] = $key[0] . '/' . substr( $key, 2 );
+			}
+		}
+
+		foreach ( $reddit as $key => $target ) {
 			if ( ! self::shows( 'reddit', $key, $networks, $used, $posted ) ) {
 				continue;
 			}
