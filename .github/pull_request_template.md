@@ -8,6 +8,12 @@
 
 <!-- What was checked and where: tests, PHPCS, a browser, a real WordPress. Say what could not be checked. -->
 
+## Props
+
+<!-- Who to thank in the changelog: your GitHub username, and anyone who reported, tested or helped with this. Start each name with @. -->
+
+Props @
+
 ## AI assistance
 
 <!-- Tick one. If AI was used, name the tool and the exact model and version. -->

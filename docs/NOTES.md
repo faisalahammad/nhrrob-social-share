@@ -2,6 +2,11 @@
 
 One section per working session, newest first. Decisions are in [`DECISIONS.md`](DECISIONS.md).
 
+## 2026-12-15
+
+- The pull request template has a "Props" section: the contributor lists the
+  GitHub usernames to thank in the changelog (DECISIONS, 2026-12-15).
+
 ## 2026-12-14
 
 - The pull request template has an "AI assistance" section: a contributor ticks
