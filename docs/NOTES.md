@@ -2,6 +2,10 @@
 
 One section per working session, newest first. Decisions are in [`DECISIONS.md`](DECISIONS.md).
 
+## 2026-12-16
+
+- New issues without `help wanted` get `needs-triage` on their own (`.github/workflows/triage.yml`); contributors start from `help wanted` issues (DECISIONS, 2026-12-16).
+
 ## 2026-12-15
 
 - The pull request template has a "Props" section: the contributor lists the

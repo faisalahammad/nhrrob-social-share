@@ -38,3 +38,7 @@ in [`CLAUDE.md`](CLAUDE.md#releases).
 The listing's icon and banners are drawn from `docs/wporg/icon.html` and
 `banner.html`: `node docs/wporg/render.mjs` (needs Playwright) writes them
 into `.wordpress-org/`.
+
+## Contributing
+
+Want to help? Pick an issue labelled [`help wanted`](https://github.com/nhrrob/nhrrob-social-share/labels/help%20wanted): those are checked and ready. Other issues are still ideas, so ask on the issue before you start.
