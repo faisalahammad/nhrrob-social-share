@@ -22,7 +22,7 @@ next Composer update.
 ## Issues
 
 - **Start from an issue labelled `help wanted`.** Robin adds that label after checking an issue: it is wanted and ready to build. An issue without it is still an idea, often one an AI tool suggested, and may change or be closed, so ask on the issue before starting. Every new issue without `help wanted` gets `needs-triage` on its own (`.github/workflows/triage.yml`).
-- **Reviews:** how a pull request is reviewed, step by step: `.ai/skills/review_pr.md`. Robin merges.
+- **Reviews:** with the shared `review-pr` skill; this repo's branch, blockers and commands are under "Reviews" below. Robin merges.
 
 ## Rules
 
@@ -132,3 +132,13 @@ Work on a branch, open a pull request into `main`. Follow
 `.github/pull_request_template.md`. No AI tool attribution in descriptions or
 commits.
 Leave the template's "AI assistance" section empty. Commit and push only when asked.
+
+## Reviews
+
+A pull request is reviewed with the shared `review-pr` skill from the `nhrrob` Claude Code marketplace (`nhrrob/.github`, turned on in `.claude/settings.json`). Robin merges. What this repo adds:
+
+- **Branch:** pull requests go into `main`. Merging into `main` closes the issue.
+- **Blockers:** sign-in, permissions and capability checks, nonces, REST routes, file actions, deleting data, secrets, and anything that runs on every request.
+- **Commands:** the lint, coding-standards and test commands in this file.
+- **A "no"** is recorded in `.ai/PRD.md` and `docs/DECISIONS.md`.
+- The pull request follows `.github/pull_request_template.md`.
