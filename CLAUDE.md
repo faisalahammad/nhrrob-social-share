@@ -1,6 +1,7 @@
 # NHR Social Share: project notes
 
-Slug `nhrrob-social-share` · display name "NHR Social Share" ·
+Slug `nhrrob-social-share` · display name
+"NHR Social Share – Share Buttons & Social Preview Images" ·
 menu label **Social Share** (Settings → Social Share; never "NHR" in the UI).
 
 Version 0.5, public, prepared for WordPress.org (2026-12-20), not listed there yet.

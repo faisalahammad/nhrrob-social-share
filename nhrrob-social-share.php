@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: NHR Social Share
+ * Plugin Name: NHR Social Share – Share Buttons & Social Preview Images
  * Plugin URI: https://github.com/nhrrob/nhrrob-social-share
  * Description: Share each post where its readers are: share buttons, link previews with a drawn card, LinkedIn sharing from your own app, and X, Facebook, Reddit and Medium filled in by hand. No service in between and nothing that tracks readers.
  * Author: Nazmul Hasan Robin

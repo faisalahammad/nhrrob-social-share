@@ -7,6 +7,7 @@ One section per working session, newest first. Decisions are in [`DECISIONS.md`]
 - `/wporg-ready --fix` for the WordPress.org submission, with what the reviews of the other NHR plugins asked about checked first. Released as 0.5.5 once tagged.
 - Fixed: the shared filter and JS global have the `nhrrob` prefix; the dark page is a prefixed class; the "Shared on" addresses are sanitized as they are read, without a silenced warning; visitors could read the share texts in the REST API; `uninstall.php` reaches every site of a large network; the LinkedIn expiry notice can be dismissed; `vendor/composer/installed.*` no longer lists the development packages (about 120 KB).
 - `readme.txt`: the changelog in the shared format, with dates from the tags. 0.5.2 said "First release on WordPress.org", but WordPress.org has no listing of this plugin, so the line is gone.
+- The plugin has a longer name that says what it does; the slug and the menu label are unchanged.
 - Seven screenshots in one size, with the scripts and sample data in `docs/wporg/`.
 - Checked on a clean WordPress 7.2 with the built zip: Plugin Check has no errors or warnings, a fresh install asks nothing of any network, and deleting the plugin leaves no option or post meta.
 - Not checked: a real LinkedIn connection and share (no test app).

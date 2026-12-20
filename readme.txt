@@ -1,4 +1,4 @@
-=== NHR Social Share ===
+=== NHR Social Share – Share Buttons & Social Preview Images ===
 Contributors: nhrrob
 Tags: social share, linkedin, open graph, share buttons, privacy
 Requires at least: 6.6
@@ -79,6 +79,7 @@ Its settings, the LinkedIn connection and the share texts and history it kept wi
 == Changelog ==
 
 = 0.5.5 - 20/12/2026 =
+* Improved: The plugin's name now says what it does: NHR Social Share – Share Buttons & Social Preview Images
 * Improved: You can dismiss the notice about a LinkedIn connection that is about to expire
 * Fixed: The share texts you write for a post could be read by visitors through your site's public data feed
 * Fixed: Deleting the plugin on a network of more than 100 sites left its settings behind on some of them

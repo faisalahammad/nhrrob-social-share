@@ -4,9 +4,10 @@ First written 2026-11-17 (nhrrob/nazmulrobin_blog#139). Built and running the
 blog since 0.1; prepared for WordPress.org in 0.3. Decisions are in
 [`docs/DECISIONS.md`](../docs/DECISIONS.md).
 
-Slug `nhrrob-social-share` · display name "NHR Social Share" · menu label
-**Social Share** (Settings → Social Share; never "NHR" in the UI). The name
-is final (2026-11-24), with no trademark such as LinkedIn in it.
+Slug `nhrrob-social-share` · display name
+"NHR Social Share – Share Buttons & Social Preview Images" · menu label
+**Social Share** (Settings → Social Share; never "NHR" in the UI). The name has
+no trademark such as LinkedIn in it.
 
 ## Purpose
 

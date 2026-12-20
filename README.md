@@ -1,4 +1,4 @@
-# NHR Social Share
+# NHR Social Share – Share Buttons & Social Preview Images
 
 Share each post where its readers are, from WordPress, without a service in
 between and without tracking readers: share buttons, link previews with a
