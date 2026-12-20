@@ -11,6 +11,7 @@ One section per working session, newest first. Decisions are in [`DECISIONS.md`]
 - Seven screenshots in one size, with the scripts and sample data in `docs/wporg/`.
 - Checked on a clean WordPress 7.2 with the built zip: Plugin Check has no errors or warnings, a fresh install asks nothing of any network, and deleting the plugin leaves no option or post meta.
 - Not checked: a real LinkedIn connection and share (no test app).
+- The blog's one-time migration is removed (DECISIONS, 2026-12-20): the live blog ran it on 2026-11-17.
 
 ## 2026-12-16
 

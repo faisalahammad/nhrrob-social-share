@@ -108,11 +108,11 @@ namespace `nhrrob-social-share/v1`, text domain `nhrrob-social-share`.
 
 The blog's code moves as listed in #139: `includes/Linkedin/`,
 `includes/AuthorShare/`, `ShareLinks`, `ShareMeta`, `ShareImage`,
-`InsightsNetworks` and their assets and tests. On activation the plugin copies
+`InsightsNetworks` and their assets and tests. Until 0.5.5 the plugin copied
 the blog's option `nazmulrobin_linkedin` and the post meta
 `_nazmulrobin_linkedin_*`, `_nazmulrobin_author_share*`, `_nazmulrobin_x_text`
 and `_nazmulrobin_reddit` to its own keys, once, so the connection and every
-share's history carry over. The blog's history constants
+share's history carried over. The blog's history constants
 (`Pattern::COMMENT_FROM`, `TEXT_FROM`) are set by the blog through the filter
 `nhrrob_social_share_unsaved_pattern`, its series label on the card through
 `nhrrob_social_share_card_label`, its LinkedIn redirect URL through

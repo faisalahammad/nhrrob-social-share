@@ -62,7 +62,6 @@ includes/
   Admin.php        Settings → Social Share (mount point, boot data), the Posts list script
   Rest.php         GET/POST /settings, GET /results (manage_options)
   PostFields.php   register_post_meta for the editor panel, enqueues admin/build/editor.js
-  Migration.php    copies the blog's old option and post meta once, never over new ones
   Buttons/         Buttons (under the content), Icons
   Preview/         Meta (Open Graph and X card tags), Card (the drawn PNG)
   Linkedin/        Api, Connect (OAuth), Settings (the connection option), Share, Image, Pattern, PostActions

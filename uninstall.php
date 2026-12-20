@@ -16,6 +16,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
  * @return void
  */
 function nhrrob_social_share_uninstall_site() {
+	// Versions before 0.5.5 saved `nhrrob_social_share_migrated`.
 	foreach ( [ 'nhrrob_social_share_settings', 'nhrrob_social_share_linkedin', 'nhrrob_social_share_migrated' ] as $nhrrob_social_share_option ) {
 		delete_option( $nhrrob_social_share_option );
 	}
