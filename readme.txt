@@ -8,7 +8,7 @@ Stable tag: 0.5.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Share your posts and see which shares bring readers back. Share buttons, social preview images and LinkedIn sharing, with no tracking.
+Share your posts and see which shares bring readers back. Share buttons without trackers, social preview images and LinkedIn sharing.
 
 == Description ==
 
