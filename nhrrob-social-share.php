@@ -37,7 +37,6 @@ final class NHRRob_Social_Share {
 	 * The classes that register hooks, each in its own init().
 	 */
 	const FEATURES = [
-		\NHRRob\SocialShare\Migration::class,
 		\NHRRob\SocialShare\Rest::class,
 		\NHRRob\SocialShare\Admin::class,
 		\NHRRob\SocialShare\PostFields::class,
@@ -58,7 +57,6 @@ final class NHRRob_Social_Share {
 		define( 'NHRROB_SOCIAL_SHARE_FILE', __FILE__ );
 		define( 'NHRROB_SOCIAL_SHARE_PATH', __DIR__ );
 
-		register_activation_hook( __FILE__, [ \NHRRob\SocialShare\Migration::class, 'run' ] );
 		add_action( 'plugins_loaded', [ $this, 'init_plugin' ] );
 	}
 
