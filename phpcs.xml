@@ -62,6 +62,8 @@
 		<properties>
 			<property name="prefixes" type="array">
 				<element value="nhrrob_social_share"/>
+				<!-- The hooks shared by every NHR plugin. -->
+				<element value="nhrrob_admin"/>
 				<element value="NHRRob"/>
 				<element value="NHRROB_SOCIAL_SHARE"/>
 			</property>
