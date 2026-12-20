@@ -3,7 +3,7 @@
 Slug `nhrrob-social-share` · display name "NHR Social Share" ·
 menu label **Social Share** (Settings → Social Share; never "NHR" in the UI).
 
-Version 0.5, public, approved on WordPress.org (2026-12-12).
+Version 0.5, public, prepared for WordPress.org (2026-12-20), not listed there yet.
 The code came out of the
 blog's site plugin (nhrrob/nazmulrobin_blog), which requires this plugin by
 its release tags with Composer, so a release here reaches the live blog in its
@@ -76,7 +76,7 @@ tests/             PHPUnit + WP_Mock
 .github/workflows/deploy-on-pushing-a-new-tag.yml           a v<version> tag sends the release to WordPress.org (SVN) and makes the GitHub release
 .github/workflows/deploy-readme-asset-on-pushing-on-trunk.yml  a push to trunk updates only the readme and the listing's images
 .wordpress-org/    icon, banners and screenshots of the WordPress.org listing
-docs/wporg/        their sources: icon.html, banner.html, render.mjs (Playwright)
+docs/wporg/        their sources: sample/ (throwaway site), capture.mjs, frame.html, icon.html, banner.html, render.mjs (Playwright)
 ```
 
 ## Hooks
