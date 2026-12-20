@@ -8,14 +8,20 @@ Stable tag: 0.5.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Share buttons, link previews with a drawn card, LinkedIn sharing from your own app, and X, Facebook, Reddit and Medium filled in by hand.
+Share your posts and see which shares bring readers back. Share buttons, social preview images and LinkedIn sharing, with no tracking.
 
 == Description ==
 
 🚀 [GitHub Repository](https://github.com/nhrrob/nhrrob-social-share) – Found a bug or have a feature request? Let us know!  
 💬 [Slack Community](https://join.slack.com/t/nhrrob/shared_invite/zt-2m3nyrl1f-eKv7wwJzsiALcg0nY6~e0Q) – Got questions or just want to chat? Come hang out with us on Slack!
 
-NHR Social Share helps you share your posts and helps readers share them, without a service in between and without tracking anyone.
+You share every post, but which shares bring readers to your site? NHR Social Share helps you share your posts, and shows you what works.
+
+### See what brings readers back
+- **Three layouts take turns** on LinkedIn, X and Facebook: a link card, a picture with the link in the text, and a picture with the link in the first comment (on X, text with the link in a reply).
+- **Results** shows the visits each layout brought in the first 7 days after a share. The visits are counted on your own site by the free [NHR Post Insights](https://wordpress.org/plugins/nhrrob-post-insights/) plugin. Without it, everything else works and Results lists the shares only.
+
+There is no service in between: LinkedIn is connected through your own app, and every other network opens in your browser.
 
 ### For readers
 - **Share buttons** under each post: LinkedIn, X, Reddit, Facebook, WhatsApp, Email and Copy link, in the order you choose. They are plain links to each network's own share page: no script, cookie or counter from any network.
@@ -26,7 +32,6 @@ NHR Social Share helps you share your posts and helps readers share them, withou
 - **Share by hand** where an API costs money or is not allowed: X, Facebook, Reddit, Medium and dev.to open from the Posts list with the post filled in. What a page cannot take in its address (Facebook's text, Medium's link, a long post for dev.to) is copied for you to paste. Used links say "again", and the post's "Shared on" box keeps where it was posted.
 - **dev.to** gets the whole post in Markdown, unpublished for you to check, and the post's address is copied for dev.to's Canonical URL, so search engines credit the original. Choose which categories go there.
 - **Reddit targets**: default subreddits and your own profile (u/name) for every post, or a post's own list.
-- **Three layouts take turns** on LinkedIn, X and Facebook (link card; picture with the link in the text; picture with the link in the first comment or a reply), and **Results** shows which one brings readers back, with the visits counted by NHR Post Insights.
 - **A Social Share panel** in the post editor for the post's LinkedIn text, its Facebook text (the LinkedIn text when empty), its X text with a 280-character count, its Reddit targets and its LinkedIn layout.
 
 Settings → Social Share has a screen for each, in a light and a dark theme.
