@@ -26,7 +26,14 @@ function nhrrob_social_share_uninstall_site() {
 }
 
 if ( is_multisite() ) {
-	foreach ( get_sites( [ 'fields' => 'ids' ] ) as $nhrrob_social_share_site ) {
+	$nhrrob_social_share_sites = get_sites(
+		[
+			'fields' => 'ids',
+			'number' => 0, // Every site, not the first 100.
+		]
+	);
+
+	foreach ( $nhrrob_social_share_sites as $nhrrob_social_share_site ) {
 		switch_to_blog( $nhrrob_social_share_site );
 		nhrrob_social_share_uninstall_site();
 		restore_current_blog();

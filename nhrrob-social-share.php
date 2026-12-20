@@ -1,11 +1,11 @@
 <?php
 /**
- * Plugin Name: NHR Social Share
+ * Plugin Name: NHR Social Share – Share Buttons & Social Preview Images
  * Plugin URI: https://github.com/nhrrob/nhrrob-social-share
  * Description: Share each post where its readers are: share buttons, link previews with a drawn card, LinkedIn sharing from your own app, and X, Facebook, Reddit and Medium filled in by hand. No service in between and nothing that tracks readers.
  * Author: Nazmul Hasan Robin
  * Author URI: https://profiles.wordpress.org/nhrrob/
- * Version: 0.5.4
+ * Version: 0.5.5
  * Requires at least: 6.6
  * Requires PHP: 7.4
  * Text Domain: nhrrob-social-share
@@ -31,7 +31,7 @@ final class NHRRob_Social_Share {
 	 *
 	 * @var string
 	 */
-	const VERSION = '0.5.4';
+	const VERSION = '0.5.5';
 
 	/**
 	 * The classes that register hooks, each in its own init().
