@@ -2,6 +2,13 @@
 
 One section per working session, newest first. Decisions are in [`DECISIONS.md`](DECISIONS.md).
 
+## 2026-12-26
+
+### The committed autoloader, again (0.5.6)
+
+- 0.5.5 had the same fault as 0.5.1: its release commit was made with `git commit -a` after `composer install`, so `vendor/composer/` listed the development packages, and a Composer install from the tag stopped with a fatal error. Found on the blog's local site before it was deployed. 0.5.6 puts `vendor/` back.
+- The prerelease check cannot see this: it runs `composer install --no-dev` first, as the WordPress.org deploy does. Check a plain clone of the release commit too: `php -r 'require "vendor/autoload.php";'`.
+
 ## 2026-12-25
 
 ### dev.to: a short post lost its cover and its opening (#71)
