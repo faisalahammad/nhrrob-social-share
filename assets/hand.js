@@ -2,7 +2,7 @@
  * NHR Social Share, the share links in the Posts list: a link with
  * data-nhrrob-social-share-copy puts that text on the clipboard as it opens
  * the network's page, for the pages that cannot be given it in their address
- * (Facebook's text, Medium's link).
+ * (Facebook's text, Medium's link, the post for dev.to).
  */
 ( function () {
 	document.addEventListener( 'click', function ( event ) {
