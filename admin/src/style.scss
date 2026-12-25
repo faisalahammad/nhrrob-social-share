@@ -125,32 +125,18 @@ $p: 'nhrrob-social-share';
 
 /*
  * Dark mode covers the whole screen, not only the app. The tokens live on
- * .nhrrob-social-share-app and never reach its ancestors, so the page canvas around
- * it (wp-admin's light html/body background and the footer) is painted here.
- * :has() reads the theme from the app, so the toggle needs no extra code.
- * The admin menu and toolbar draw their own backgrounds and are unaffected.
+ * .nhrrob-social-share-app and never reach its ancestors, so AppShell puts
+ * this class on the page while the app is dark, and the page canvas and
+ * footer are painted here.
  * The hex values are --ss-bg and --ss-muted of the dark theme.
  */
-html:has(.#{$p}-app[data-theme='dark']),
-html:has(.#{$p}-app[data-theme='dark']) body {
+.#{$p}-dark {
 	background: #0d1117;
 	color-scheme: dark;
 }
 
-html:has(.#{$p}-app[data-theme='dark']) #wpfooter {
+.#{$p}-dark #wpfooter {
 	color: #9198a1;
-}
-
-@media (prefers-color-scheme: dark) {
-	html:has(.#{$p}-app:not([data-theme='light'])),
-	html:has(.#{$p}-app:not([data-theme='light'])) body {
-		background: #0d1117;
-		color-scheme: dark;
-	}
-
-	html:has(.#{$p}-app:not([data-theme='light'])) #wpfooter {
-		color: #9198a1;
-	}
 }
 
 /* ---- App bar and nav ---- */

@@ -91,7 +91,7 @@ class Urls {
 			return;
 		}
 
-		$urls = isset( $_POST['nhrrob_social_share_url'] ) ? (array) wp_unslash( $_POST['nhrrob_social_share_url'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Each address is checked below.
+		$urls = isset( $_POST['nhrrob_social_share_url'] ) ? (array) map_deep( wp_unslash( $_POST['nhrrob_social_share_url'] ), 'sanitize_url' ) : array();
 		// A network the box no longer shows keeps its address.
 		$posted = array_diff_key( array_filter( (array) get_post_meta( $post_id, Keys::HAND_URL, true ) ), $urls );
 
@@ -99,7 +99,7 @@ class Urls {
 			$network = sanitize_key( $network );
 
 			unset( $posted[ $network ] );
-			$url = esc_url_raw( trim( (string) $url ), array( 'https' ) );
+			$url = is_string( $url ) ? sanitize_url( $url, array( 'https' ) ) : '';
 
 			if ( $url && self::on_network( $network, $url ) ) {
 				$posted[ $network ] = $url;

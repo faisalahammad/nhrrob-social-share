@@ -1,21 +1,27 @@
-=== NHR Social Share ===
+=== NHR Social Share – Share Buttons & Social Preview Images ===
 Contributors: nhrrob
 Tags: social share, linkedin, open graph, share buttons, privacy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.4
+Stable tag: 0.5.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Share buttons, link previews with a drawn card, LinkedIn sharing from your own app, dev.to sharing with your own API key, and X, Facebook, Reddit and Medium filled in by hand.
+Share your posts and see which shares bring readers back. Share buttons without trackers, social preview images and LinkedIn sharing.
 
 == Description ==
 
 🚀 [GitHub Repository](https://github.com/nhrrob/nhrrob-social-share) – Found a bug or have a feature request? Let us know!  
 💬 [Slack Community](https://join.slack.com/t/nhrrob/shared_invite/zt-2m3nyrl1f-eKv7wwJzsiALcg0nY6~e0Q) – Got questions or just want to chat? Come hang out with us on Slack!
 
-NHR Social Share helps you share your posts and helps readers share them, without a service in between and without tracking anyone.
+You share every post, but which shares bring readers to your site? NHR Social Share helps you share your posts, and shows you what works.
+
+### See what brings readers back
+- **Three layouts take turns** on LinkedIn, X and Facebook: a link card, a picture with the link in the text, and a picture with the link in the first comment (on X, text with the link in a reply).
+- **Results** shows the visits each layout brought in the first 7 days after a share. The visits are counted on your own site by the free [NHR Post Insights](https://wordpress.org/plugins/nhrrob-post-insights/) plugin. Without it, everything else works and Results lists the shares only.
+
+There is no service in between: LinkedIn is connected through your own app, and every other network opens in your browser.
 
 ### For readers
 - **Share buttons** under each post: LinkedIn, X, Reddit, Facebook, WhatsApp, Email and Copy link, in the order you choose. They are plain links to each network's own share page: no script, cookie or counter from any network.
@@ -26,7 +32,6 @@ NHR Social Share helps you share your posts and helps readers share them, withou
 - **Share by hand** where an API costs money or is not allowed: X, Facebook, Reddit, Medium and dev.to (without a key) open from the Posts list with the post filled in. What a page cannot take in its address (Facebook's text, Medium's link, a long post for dev.to) is copied for you to paste. Used links say "again", and the post's "Shared on" box keeps where it was posted.
 - **dev.to** gets the whole post in Markdown. Save your dev.to API key on its screen (Test shows the account name) and posts for dev.to are published through dev.to's API when first published on a production site, or from the Posts list; the key stays on your site. Without a key, "Copy to dev.to" opens dev.to's editor with the post, unpublished, and copies the post's address for dev.to's Canonical URL, so search engines credit the original. Choose which categories go there.
 - **Reddit targets**: default subreddits and your own profile (u/name) for every post, or a post's own list.
-- **Three layouts take turns** on LinkedIn, X and Facebook (link card; picture with the link in the text; picture with the link in the first comment or a reply), and **Results** shows which one brings readers back, with the visits counted by NHR Post Insights.
 - **A Social Share panel** in the post editor for the post's LinkedIn text, its Facebook text (the LinkedIn text when empty), its X text with a 280-character count, its Reddit targets and its LinkedIn layout.
 
 Settings → Social Share has a screen for each, in a light and a dark theme.
@@ -70,53 +75,66 @@ Its settings, the LinkedIn connection, the dev.to API key and the share texts an
 
 == Screenshots ==
 
-1. The share buttons under a post: plain links, in the order you choose.
-2. Settings → Social Share: which buttons and their order.
-3. Link previews: the tags, and the card drawn for posts without a featured image, in your colours.
-4. LinkedIn: connect your own LinkedIn app, then share automatically or from the Posts list.
-5. Share by hand, in the dark theme: X, Facebook, Reddit and Medium from the Posts list, Reddit targets and the rotating layouts.
-6. The Posts list: a share link for each network under each post.
+1. Share buttons under every post: plain links, no tracking.
+2. Choose the buttons and their order.
+3. Link previews, with a card drawn for posts that have no featured image.
+4. Connect your own LinkedIn app and share automatically or from the Posts list.
+5. Share by hand on X, Facebook, Reddit, Medium and dev.to, with the post filled in.
+6. Every network is one click away in the Posts list.
+7. The whole screen has a dark theme.
 
 == Changelog ==
 
-= 0.5.4 =
-* "Copy to dev.to" also copies the post's address: paste it under Advanced Options → Canonical URL in dev.to's editor, which ignores the canonical URL of a prefilled post. The title no longer arrives in quotation marks.
+= 0.5.5 - 20/12/2026 =
+* Improved: The plugin's name now says what it does: NHR Social Share – Share Buttons & Social Preview Images
+* Improved: You can dismiss the notice about a LinkedIn connection that is about to expire
+* Fixed: The share texts you write for a post could be read by visitors through your site's public data feed
+* Fixed: Deleting the plugin on a network of more than 100 sites left its settings behind on some of them
+* Developers: The filter that moves the screen under another menu is now `nhrrob_admin_parent_menu`
 
-= 0.5.3 =
-* Installs made straight from the git tag (with Composer) load again: 0.5.1 and 0.5.2 held an autoloader made with the development packages, which stopped the site with a fatal error. The WordPress.org zip was not affected.
+= 0.5.4 - 12/12/2026 =
+* Improved: "Copy to dev.to" also copies the post's address, to paste as the Canonical URL in dev.to's editor
+* Fixed: The title arrived on dev.to in quotation marks
 
-= 0.5.2 =
-* First release on WordPress.org.
+= 0.5.3 - 12/12/2026 =
+* Fixed: A site that installed 0.5.1 or 0.5.2 with Composer stopped with an error
 
-= 0.5.1 =
-* "Copy to dev.to" keeps the post's line breaks, so dev.to reads its title, canonical URL and tags, and the post keeps its paragraphs and headings. The X text keeps its line breaks too. Both were lost on the way, since WordPress's safe redirect removes them.
+= 0.5.2 - 12/12/2026 =
+* Improved: Small fixes behind the scenes
 
-= 0.5.0 =
-* New: "Copy to dev.to" in the Posts list, off until chosen in Settings → Social Share → Share by hand. It opens dev.to's editor with the post in Markdown, unpublished, its canonical URL set to the post so search engines credit your site; a post too long for the address is copied for you to paste. Only posts in the categories you choose get it (none chosen: every post). Developers: the `nhrrob_social_share_markdown` filter gives a post's own Markdown.
-* NHR Post Insights shows a "From dev.to" tile next to the other networks, and a post's "Shared on" box takes its dev.to address.
-* The zip now holds `package.json`, so `npm install && npm run build` rebuilds the screens from `admin/src`.
+= 0.5.1 - 12/12/2026 =
+* Fixed: "Copy to dev.to" and the X text lost their line breaks
 
-= 0.4.1 =
-* The settings screen can take a shared look (colours, corners, font) and a fixed light or dark theme from another NHR plugin, and keeps its own look when none is set. Developers: the `nhr_admin_parent_menu` filter moves the screen under another menu.
+= 0.5.0 - 07/12/2026 =
+* Added: "Copy to dev.to" in the Posts list opens dev.to's editor with your post filled in. Turn it on under Share by hand
+* Added: Choose which categories can go to dev.to
+* Added: A post's "Shared on" box keeps its dev.to address
+* Added: A "From dev.to" tile in NHR Post Insights
+* Developers: The `nhrrob_social_share_markdown` filter gives a post's own Markdown
 
-= 0.4.0 =
-* New: a Facebook text per post, in the editor's Social Share panel. "Share on Facebook" copies it, and copies the LinkedIn text as before when it is empty, so a post can go to Facebook in another language or tone. It goes through the `nhrrob_social_share_text` filter as `facebook`.
+= 0.4.1 - 25/11/2026 =
+* Added: The screen can share its colours and its light or dark theme with other NHR plugins
 
-= 0.3.0 =
-* Ready for WordPress.org: a shorter summary, screenshots, and answers on Results and on where the source is.
-* The plugin zip no longer carries development files (`.eslintrc.js`, `docs/`).
+= 0.4.0 - 25/11/2026 =
+* Added: A Facebook text for each post, so it can go to Facebook in another language or tone. When it is empty, the LinkedIn text is used
 
-= 0.2.1 =
-* The Results screen and the Post Insights tiles get their visits from NHR Post Insights 0.6.0's `Read` functions instead of querying its tables, so a change to how Post Insights stores its numbers no longer affects them. With an older NHR Post Insights they show no visits.
+= 0.3.0 - 24/11/2026 =
+* Improved: The plugin's page answers where Results gets its numbers and where the source code is
 
-= 0.2.0 =
-* Hooks for add-ons: the filters `nhrrob_social_share_picture` (featured image or card), `nhrrob_social_share_text` (a share's text) and `nhrrob_social_share_results` (the Results tables), the action `nhrrob_social_share_shared`, and the JS filter `nhrrob_social_share.screens` (more tabs on the settings screen). Nothing changes for a site without an add-on.
-* The link preview and the shared picture always agree: both follow the picture the post's shares carry.
+= 0.2.1 - 24/11/2026 =
+* Changed: Results needs NHR Post Insights 0.6.0 or later to show visits
 
-= 0.1.1 =
-* Runs on PHP 8.6 without a deprecation notice: the REST class no longer has a constant named "namespace".
+= 0.2.0 - 17/11/2026 =
+* Fixed: The link preview and the shared picture could show different pictures
+* Developers: New hooks let other plugins change a share's picture and text, add to Results and add tabs to the screen
 
-= 0.1.0 =
-* First version, from the code that ran nazmulrobin.com/blog's sharing: share buttons, link previews with a drawn card, LinkedIn sharing from your own app, X, Facebook, Reddit and Medium by hand, Reddit targets, three rotating layouts with their results, and a Social Share panel in the post editor.
-* Settings → Social Share, in a light and a dark theme.
-* A site that ran that code keeps its LinkedIn connection and every post's share history: they are copied once on activation.
+= 0.1.1 - 17/11/2026 =
+* Fixed: A warning on PHP 8.6
+
+= 0.1.0 - 17/11/2026 =
+* Added: Share buttons under each post, in the order you choose
+* Added: Link previews, with a card drawn for posts that have no featured image
+* Added: Sharing to LinkedIn from your own LinkedIn app
+* Added: Sharing by hand to X, Facebook, Reddit and Medium, with the post filled in
+* Added: Three layouts that take turns, and Results to compare them
+* Added: A Social Share panel in the post editor
