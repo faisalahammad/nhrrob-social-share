@@ -2,6 +2,14 @@
 
 One section per working session, newest first. Decisions are in [`DECISIONS.md`](DECISIONS.md).
 
+## 2026-12-25
+
+### dev.to: a short post lost its cover and its opening (#71)
+
+- A post under 8,000 characters of address was sent through `dev.to/new?prefill=`, a longer one was pasted. Only the pasted ones kept the cover and canonical URL. On 2026-12-25 a short post with a table also lost everything above the table's divider row.
+- Every post is now copied to paste in. The tests cover a short post with a table.
+- Left for #50: `published: true` in the copy, and the "Originally published at" line.
+
 ## 2026-12-20
 
 - `/wporg-ready --fix` for the WordPress.org submission, with what the reviews of the other NHR plugins asked about checked first. Released as 0.5.5 once tagged.

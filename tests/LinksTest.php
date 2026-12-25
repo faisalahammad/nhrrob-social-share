@@ -211,24 +211,15 @@ class LinksTest extends TestCase {
 		$this->assertArrayNotHasKey( 'devto', $this->links() );
 	}
 
-	public function test_devto_opens_the_editor_filled_in_with_the_canonical_url() {
+	public function test_devto_copies_the_whole_post_with_its_cover_and_canonical_url() {
 		$this->settings = array( 'hand' => array( 'devto' ), 'card' => array() );
 
-		$devto = $this->devto_post( '<p>Hello <strong>there</strong>.</p>' )['devto'];
-		$this->assertStringStartsWith( 'https://dev.to/new?prefill=', $devto['url'] );
-		$this->assertSame( 'https://nazmulrobin.com/blog/a-post/', $devto['copy'] );
+		$devto = $this->devto_post( '<p>Hello <strong>there</strong>.</p><table><thead><tr><th>A</th><th>B</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody></table>' )['devto'];
 
-		$markdown = rawurldecode( substr( $devto['url'], strlen( 'https://dev.to/new?prefill=' ) ) );
-		$this->assertStringContainsString( "title: A post & more\npublished: false\ncanonical_url: https://nazmulrobin.com/blog/a-post/\ntags: wordpress, claudecode\ncover_image: https://nazmulrobin.com/cover.png\n---\n", $markdown );
-		$this->assertStringEndsWith( "---\n\nHello **there**.\n", $markdown );
-	}
-
-	public function test_a_long_post_for_devto_is_copied_instead() {
-		$this->settings = array( 'hand' => array( 'devto' ), 'card' => array() );
-
-		$devto = $this->devto_post( str_repeat( '<p>A long paragraph of words.</p>', 400 ) )['devto'];
+		// Not prefilled: dev.to drops the cover, the canonical URL and the text above a table's `---`.
 		$this->assertSame( 'https://dev.to/new', $devto['url'] );
-		$this->assertStringContainsString( 'canonical_url: https://nazmulrobin.com/blog/a-post/', $devto['copy'] );
+		$this->assertStringStartsWith( "---\ntitle: A post & more\npublished: false\ncanonical_url: https://nazmulrobin.com/blog/a-post/\ntags: wordpress, claudecode\ncover_image: https://nazmulrobin.com/cover.png\n---\n\nHello **there**.\n", $devto['copy'] );
+		$this->assertStringContainsString( '| 1 | 2 |', $devto['copy'] );
 	}
 
 	public function test_devto_only_for_the_chosen_categories() {

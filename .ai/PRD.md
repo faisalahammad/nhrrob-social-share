@@ -54,13 +54,10 @@ between. It grew out of the blog's own needs (nazmulrobin.com/blog, 1.10.0 to
   text and Medium's link are copied on the click. Used links read "again";
   a **Shared on** box keeps where it was posted.
 - **dev.to** (0.5.0, #39): a "Copy to dev.to" link that opens dev.to's
-  editor with the post as Markdown (made from its HTML, or given through
-  `nhrrob_social_share_markdown`), unpublished, with `canonical_url` set to
-  the post so search engines credit the original. dev.to's editor takes only
-  the title and tags from a prefilled post, so the click also copies the
-  post's address for its Canonical URL (0.5.4). A post whose address would
-  pass 8,000 characters (dev.to's CDN refuses longer ones) opens an empty
-  editor and its Markdown is copied. Off until chosen; a setting of
+  empty editor and copies the post as Markdown (made from its HTML, or given
+  through `nhrrob_social_share_markdown`) to paste in, unpublished, with
+  `cover_image`, and `canonical_url` set to the post so search engines credit
+  the original (always pasted since 0.5.5, #71). Off until chosen; a setting of
   categories (none: every post) keeps posts that are not for developers off
   it. Hashnode could work the same way if wanted.
 - **Reddit targets** in the settings: default subreddits and/or the
