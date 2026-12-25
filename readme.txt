@@ -83,7 +83,7 @@ Its settings, the LinkedIn connection and the share texts and history it kept wi
 
 == Changelog ==
 
-= 0.5.5 - 20/12/2026 =
+= 0.5.5 - 25/12/2026 =
 * Improved: The plugin's name now says what it does: NHR Social Share – Share Buttons & Social Preview Images
 * Improved: You can dismiss the notice about a LinkedIn connection that is about to expire
 * Fixed: "Copy to dev.to" left out the cover image and the canonical URL of a short post, and cut the text above a table. Every post is now copied whole, to paste into dev.to's editor
