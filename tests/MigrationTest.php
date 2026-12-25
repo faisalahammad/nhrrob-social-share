@@ -9,8 +9,7 @@ use PHPUnit\Framework\TestCase;
 use WP_Mock;
 
 /**
- * The migration copies the old keys once, never over what the plugin saved,
- * and turns the old hand list and dev.to categories into rules once.
+ * The migration turns the old hand list and dev.to categories into rules once.
  */
 class MigrationTest extends TestCase {
 
@@ -42,25 +41,15 @@ class MigrationTest extends TestCase {
 		);
 		WP_Mock::userFunction( 'get_posts' )->andReturnUsing(
 			function ( $args ) {
-				if ( isset( $args['meta_query'] ) ) {
-					$key = $args['meta_query'][0]['key'];
-					$ids = [];
-
-					foreach ( array_keys( $this->meta ) as $id ) {
-						if ( ! isset( $this->meta[ $id ] ) || ! array_key_exists( $key, $this->meta[ $id ] ) ) {
-							$ids[] = $id;
-						}
-					}
-
-					return $ids;
-				}
-
+				$key = $args['meta_query'][0]['key'];
 				$ids = [];
-				foreach ( $this->meta as $id => $keys ) {
-					if ( isset( $keys[ $args['meta_key'] ] ) ) {
+
+				foreach ( array_keys( $this->meta ) as $id ) {
+					if ( ! isset( $this->meta[ $id ] ) || ! array_key_exists( $key, $this->meta[ $id ] ) ) {
 						$ids[] = $id;
 					}
 				}
+
 				return $ids;
 			}
 		);
@@ -107,42 +96,6 @@ class MigrationTest extends TestCase {
 
 	protected function tearDown(): void {
 		WP_Mock::tearDown();
-	}
-
-	public function test_old_keys_are_copied_once_and_new_ones_are_kept() {
-		$this->options['nazmulrobin_linkedin'] = [ 'access_token' => 'old' ];
-		$this->meta                            = [
-			1 => [
-				'_nazmulrobin_linkedin_share' => [ 'id' => 'urn:li:share:1' ],
-				'_nazmulrobin_reddit'         => [ 'r/Wordpress' ],
-			],
-			2 => [
-				'_nazmulrobin_x_text' => 'Old text',
-				Keys::X_TEXT          => 'New text',
-			],
-		];
-
-		Migration::run();
-
-		$this->assertSame( [ 'access_token' => 'old' ], $this->options['nhrrob_social_share_linkedin'] );
-		$this->assertSame( [ 'id' => 'urn:li:share:1' ], $this->meta[1][ Keys::LINKEDIN_SHARE ] );
-		$this->assertSame( [ 'r/Wordpress' ], $this->meta[1][ Keys::REDDIT ] );
-		$this->assertSame( 'New text', $this->meta[2][ Keys::X_TEXT ] );
-		$this->assertSame( 2, $this->options[ Migration::DONE ]['copied']['meta'] );
-
-		// A second run does nothing.
-		$this->meta[3] = [ '_nazmulrobin_x_text' => 'Later' ];
-		Migration::run();
-		$this->assertArrayNotHasKey( Keys::X_TEXT, $this->meta[3] );
-	}
-
-	public function test_a_saved_connection_is_not_overwritten() {
-		$this->options['nazmulrobin_linkedin']         = [ 'access_token' => 'old' ];
-		$this->options['nhrrob_social_share_linkedin'] = [ 'access_token' => 'new' ];
-
-		Migration::run();
-
-		$this->assertSame( [ 'access_token' => 'new' ], $this->options['nhrrob_social_share_linkedin'] );
 	}
 
 	public function test_the_old_settings_become_rules_and_published_posts_keep_the_list_they_get() {

@@ -1,9 +1,10 @@
 # NHR Social Share: project notes
 
-Slug `nhrrob-social-share` · display name "NHR Social Share" ·
+Slug `nhrrob-social-share` · display name
+"NHR Social Share – Share Buttons & Social Preview Images" ·
 menu label **Social Share** (Settings → Social Share; never "NHR" in the UI).
 
-Version 0.5, public, approved on WordPress.org (2026-12-12).
+Version 0.5, public, prepared for WordPress.org (2026-12-20), not listed there yet.
 The code came out of the
 blog's site plugin (nhrrob/nazmulrobin_blog), which requires this plugin by
 its release tags with Composer, so a release here reaches the live blog in its
@@ -18,6 +19,11 @@ next Composer update.
 - `.ai/DESIGN.md` and `.ai/screens/`: the settings app and the editor panel.
 - The open issues, in their numbered order. When asked to "continue", say in
   a few lines where each stands, then work through them from the top.
+
+## Issues
+
+- **Start from an issue labelled `help wanted`.** Robin adds that label after checking an issue: it is wanted and ready to build. An issue without it is still an idea, often one an AI tool suggested, and may change or be closed, so ask on the issue before starting. Every new issue without `help wanted` gets `needs-triage` on its own (`.github/workflows/triage.yml`).
+- **Reviews:** with the shared `review-pr` skill; this repo's branch, blockers and commands are under "Reviews" below. Robin merges.
 
 ## Rules
 
@@ -57,7 +63,7 @@ includes/
   Admin.php        Settings → Social Share (mount point, boot data), the Posts list script
   Rest.php         GET/POST /settings, GET /results (manage_options)
   PostFields.php   register_post_meta for the editor panel, enqueues admin/build/editor.js
-  Migration.php    copies the blog's old option and post meta once, never over new ones
+  Migration.php    turns the old hand list and dev.to categories into the Where posts go rules, once
   Buttons/         Buttons (under the content), Icons
   Preview/         Meta (Open Graph and X card tags), Card (the drawn PNG)
   Linkedin/        Api, Connect (OAuth), Settings (the connection option), Share, Image, Pattern, PostActions
@@ -72,7 +78,7 @@ tests/             PHPUnit + WP_Mock
 .github/workflows/deploy-on-pushing-a-new-tag.yml           a v<version> tag sends the release to WordPress.org (SVN) and makes the GitHub release
 .github/workflows/deploy-readme-asset-on-pushing-on-trunk.yml  a push to trunk updates only the readme and the listing's images
 .wordpress-org/    icon, banners and screenshots of the WordPress.org listing
-docs/wporg/        their sources: icon.html, banner.html, render.mjs (Playwright)
+docs/wporg/        their sources: sample/ (throwaway site), capture.mjs, frame.html, icon.html, banner.html, render.mjs (Playwright)
 ```
 
 ## Hooks
@@ -129,3 +135,13 @@ Work on a branch, open a pull request into `main`. Follow
 `.github/pull_request_template.md`. No AI tool attribution in descriptions or
 commits.
 Leave the template's "AI assistance" section empty. Commit and push only when asked.
+
+## Reviews
+
+A pull request is reviewed with the shared `review-pr` skill from the `nhrrob` Claude Code marketplace (`nhrrob/.github`, turned on in `.claude/settings.json`). Robin merges. What this repo adds:
+
+- **Branch:** pull requests go into `main`. Merging into `main` closes the issue.
+- **Blockers:** sign-in, permissions and capability checks, nonces, REST routes, file actions, deleting data, secrets, and anything that runs on every request.
+- **Commands:** the lint, coding-standards and test commands in this file.
+- **A "no"** is recorded in `.ai/PRD.md` and `docs/DECISIONS.md`.
+- The pull request follows `.github/pull_request_template.md`.

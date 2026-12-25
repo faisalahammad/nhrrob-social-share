@@ -77,12 +77,16 @@ class PostFields {
 	 */
 	public function register() {
 		foreach ( Keys::EDITABLE as $key => $type ) {
-			$schema   = 'array' === $type ? [
-				'schema' => [
-					'type'  => 'array',
-					'items' => [ 'type' => 'string' ],
-				],
-			] : true;
+			// Only in the `edit` context, so the public REST API does not show them.
+			$schema = [
+				'type'    => $type,
+				'context' => [ 'edit' ],
+			];
+
+			if ( 'array' === $type ) {
+				$schema['items'] = [ 'type' => 'string' ];
+			}
+
 			$sanitize = Keys::NETWORKS === $key ? 'sanitize_networks' : 'sanitize_' . $type;
 
 			register_post_meta(
@@ -92,7 +96,7 @@ class PostFields {
 					'type'              => $type,
 					'single'            => true,
 					'default'           => 'array' === $type ? [] : '',
-					'show_in_rest'      => $schema,
+					'show_in_rest'      => [ 'schema' => $schema ],
 					'sanitize_callback' => [ $this, $sanitize ],
 					'auth_callback'     => [ $this, 'can_edit' ],
 				]
@@ -101,7 +105,7 @@ class PostFields {
 	}
 
 	/**
-	 * Only someone who may edit the post reads or writes its share texts.
+	 * Only someone who may edit the post writes its share texts.
 	 *
 	 * @param bool   $allowed  Allowed so far.
 	 * @param string $meta_key Meta key.

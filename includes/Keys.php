@@ -1,7 +1,7 @@
 <?php
 /**
- * The post meta the plugin keeps, in one place, so the editor panel, the
- * migration and a site that writes posts from files all use the same names.
+ * The post meta the plugin keeps, in one place, so the editor panel
+ * and a site that writes posts from files all use the same names.
  *
  * @package NHRRob\SocialShare
  */

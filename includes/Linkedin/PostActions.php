@@ -160,7 +160,7 @@ class PostActions {
 
 		if ( $settings['access_token'] && $settings['expires_at'] < time() + WEEK_IN_SECONDS && current_user_can( 'manage_options' ) ) {
 			printf(
-				'<div class="notice notice-warning"><p>%s <a href="%s">%s</a></p></div>',
+				'<div class="notice notice-warning is-dismissible"><p>%s <a href="%s">%s</a></p></div>',
 				esc_html( $settings['expires_at'] > time() ? __( 'The LinkedIn connection expires within a week.', 'nhrrob-social-share' ) : __( 'The LinkedIn connection has expired, so posts are not being shared.', 'nhrrob-social-share' ) ),
 				esc_url( Settings::page_url() ),
 				esc_html__( 'Reconnect', 'nhrrob-social-share' )

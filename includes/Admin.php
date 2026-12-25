@@ -51,8 +51,7 @@ class Admin {
 		 *
 		 * @param string $parent Parent menu slug, or ''.
 		 */
-		// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- shared by every NHR plugin, so it can't carry this one's prefix.
-		$parent = (string) apply_filters( 'nhr_admin_parent_menu', '' );
+		$parent = (string) apply_filters( 'nhrrob_admin_parent_menu', '' );
 
 		$this->hook = '' === $parent
 			? add_options_page( __( 'Social Share', 'nhrrob-social-share' ), __( 'Social Share', 'nhrrob-social-share' ), 'manage_options', self::SLUG, [ $this, 'render' ] )

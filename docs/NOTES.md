@@ -2,6 +2,21 @@
 
 One section per working session, newest first. Decisions are in [`DECISIONS.md`](DECISIONS.md).
 
+## 2026-12-20
+
+- `/wporg-ready --fix` for the WordPress.org submission, with what the reviews of the other NHR plugins asked about checked first. Released as 0.5.5 once tagged.
+- Fixed: the shared filter and JS global have the `nhrrob` prefix; the dark page is a prefixed class; the "Shared on" addresses are sanitized as they are read, without a silenced warning; visitors could read the share texts in the REST API; `uninstall.php` reaches every site of a large network; the LinkedIn expiry notice can be dismissed; `vendor/composer/installed.*` no longer lists the development packages (about 120 KB).
+- `readme.txt`: the changelog in the shared format, with dates from the tags. 0.5.2 said "First release on WordPress.org", but WordPress.org has no listing of this plugin, so the line is gone.
+- The plugin has a longer name that says what it does; the slug and the menu label are unchanged.
+- Seven screenshots in one size, with the scripts and sample data in `docs/wporg/`.
+- Checked on a clean WordPress 7.2 with the built zip: Plugin Check has no errors or warnings, a fresh install asks nothing of any network, and deleting the plugin leaves no option or post meta.
+- Not checked: a real LinkedIn connection and share (no test app).
+- The blog's one-time migration is removed (DECISIONS, 2026-12-20): the live blog ran it on 2026-11-17.
+
+## 2026-12-16
+
+- New issues without `help wanted` get `needs-triage` on their own (`.github/workflows/triage.yml`); contributors start from `help wanted` issues (DECISIONS, 2026-12-16).
+
 ## 2026-12-16
 
 ### Where posts go (#51)
@@ -75,6 +90,9 @@ After running the tests, `git checkout -- vendor` before committing, and never
 `git commit -a`.
 
 ### Approved on WordPress.org (0.5.2)
+
+(Corrected 2026-12-20: it was not. WordPress.org has no listing and no SVN
+repository for this plugin, and every deploy has failed.)
 
 WordPress.org approved the plugin. 0.5.2 changes no code; its tag is the first
 release meant for the WordPress.org listing.
@@ -156,14 +174,11 @@ for Facebook in another language had to be edited by hand each time (#24).
 
 ### Where things stood
 
-0.2.1 ran the blog. The repository was private, with a market check and the
-paid add-on's plan in its docs. #25 listed what WordPress.org needs.
+0.2.1 ran the blog. #25 listed what WordPress.org needs.
 
 ### What was done
 
-- `/wporg-ready --fix`. Plans for a paid version, prices and the market check
-  left this repo (they were copied to the private add-on repo first); the
-  decisions moved from `.ai/PRD.md` to `docs/DECISIONS.md`.
+- `/wporg-ready --fix`. The decisions moved from `.ai/PRD.md` to `docs/DECISIONS.md`.
 - A review of every request handler: nonce and capability on each
   `admin_post` action, REST routes behind `manage_options`, editor meta behind
   `edit_post`, options not autoloaded, `uninstall.php` complete on every site.

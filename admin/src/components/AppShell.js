@@ -10,10 +10,11 @@ const THEME_KEY = 'nhrrob-social-share-theme';
 
 // A theme fixed for every NHR plugin by another plugin: 'light', 'dark' or
 // 'system'. Anything else is ignored, and the saved choice applies.
-const FORCED = [ 'light', 'dark', 'system' ].includes( window.nhrUi?.theme )
-	? window.nhrUi.theme
+const FORCED = [ 'light', 'dark', 'system' ].includes( window.nhrrobUi?.theme )
+	? window.nhrrobUi.theme
 	: '';
 const NAV_KEY = 'nhrrob-social-share-nav';
+const DARK = 'nhrrob-social-share-dark';
 
 function remember( key, value ) {
 	try {
@@ -55,6 +56,13 @@ export default function AppShell( {
 		shown = FORCED === 'system' ? '' : FORCED;
 	}
 	const isDark = shown ? shown === 'dark' : prefersDark;
+
+	// The page around the app goes dark with it (see style.scss).
+	useEffect( () => {
+		const pages = [ document.documentElement, document.body ];
+		pages.forEach( ( el ) => el.classList.toggle( DARK, isDark ) );
+		return () => pages.forEach( ( el ) => el.classList.remove( DARK ) );
+	}, [ isDark ] );
 
 	return (
 		<div
