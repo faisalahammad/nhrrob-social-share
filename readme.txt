@@ -4,7 +4,7 @@ Tags: social share, linkedin, open graph, share buttons, privacy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.6
+Stable tag: 0.5.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,6 +82,9 @@ Its settings, the LinkedIn connection and the share texts and history it kept wi
 7. The whole screen has a dark theme.
 
 == Changelog ==
+
+= 0.5.7 - 26/12/2026 =
+* Improved: A new banner on the plugin's WordPress.org page. Nothing changes on your site
 
 = 0.5.6 - 26/12/2026 =
 * Fixed: A site that installed 0.5.5 with Composer stopped with an error
