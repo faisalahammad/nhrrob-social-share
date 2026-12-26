@@ -12,7 +12,7 @@ One section per working session, newest first. Decisions are in [`DECISIONS.md`]
 - Not checked: a real LinkedIn connection and share (no test app).
 - Screenshot 5 of the listing is new: it still described how dev.to worked before 0.5.5.
 - 0.5.6 is live on WordPress.org since 2026-12-26, and the Playground preview opens the settings screen.
-- A new listing banner (DECISIONS, 2026-12-26).
+- A new listing banner (DECISIONS, 2026-12-26). Pushed through `trunk` (SVN revision 3892955), but the listing still pointed to the old image 14 minutes later, so 0.5.7 is released to make WordPress.org read the plugin again. No code changed.
 - A `dev` branch and the `merged-to-dev` label, as in the other NHR plugins (#58), and CI checks the committed autoloader (#75).
 
 ### The committed autoloader, again (0.5.6)
