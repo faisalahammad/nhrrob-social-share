@@ -4,6 +4,15 @@ One section per working session, newest first. Decisions are in [`DECISIONS.md`]
 
 ## 2026-12-26
 
+### Approved by WordPress.org
+
+- The plugin is approved and its SVN folder exists. The deploys of v0.5.5 and v0.5.6 failed only because the folder was not there yet. The plugin's code has not changed since v0.5.6, so that version's deploy is run again; no new version is needed.
+- Checked on v0.5.6: the committed autoloader, PHPCS, 35 unit tests, JS lint, a rebuild that gives the same files, the prerelease check on nhrrob-staging.test, and Plugin Check there with no errors or warnings. In a browser on nhrrob-dev.test and nhrrob-staging.test: every tab, saving, the dark theme, the Posts list links, the editor panel and the buttons on a post.
+- On a clean WordPress 7.2 with the built zip: the plugin made no outside request, and deleting it left no option, meta or table.
+- Not checked: a real LinkedIn connection and share (no test app).
+- Screenshot 5 of the listing is new: it still described how dev.to worked before 0.5.5.
+- A `dev` branch and the `merged-to-dev` label, as in the other NHR plugins (#58), and CI checks the committed autoloader (#75).
+
 ### The committed autoloader, again (0.5.6)
 
 - 0.5.5 had the same fault as 0.5.1: its release commit was made with `git commit -a` after `composer install`, so `vendor/composer/` listed the development packages, and a Composer install from the tag stopped with a fatal error. Found on the blog's local site before it was deployed. 0.5.6 puts `vendor/` back.
