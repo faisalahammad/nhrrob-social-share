@@ -28,8 +28,7 @@ class Markdown {
 	/**
 	 * The post with front matter: its title, unpublished, the canonical URL
 	 * pointing back to the post, up to four of its tags and its picture.
-	 * dev.to's editor takes only the title and tags from a prefilled post;
-	 * the rest counts in its basic Markdown editor and in a pasted post.
+	 * dev.to reads all of it from a pasted post.
 	 *
 	 * @param \WP_Post $post Post.
 	 * @return string

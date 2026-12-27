@@ -55,13 +55,10 @@ between. It grew out of the blog's own needs (nazmulrobin.com/blog, 1.10.0 to
   "again"; a **Shared on** box keeps where it was posted. Which posts get
   which link follows Where posts go (#51).
 - **dev.to** (0.5.0, #39): a "Copy to dev.to" link that opens dev.to's
-  editor with the post as Markdown (made from its HTML, or given through
-  `nhrrob_social_share_markdown`), unpublished, with `canonical_url` set to
-  the post so search engines credit the original. dev.to's editor takes only
-  the title and tags from a prefilled post, so the click also copies the
-  post's address for its Canonical URL (0.5.4). A post whose address would
-  pass 8,000 characters (dev.to's CDN refuses longer ones) opens an empty
-  editor and its Markdown is copied. Its row in Where posts go can limit it
+  empty editor and copies the post as Markdown (made from its HTML, or given
+  through `nhrrob_social_share_markdown`) to paste in, unpublished, with
+  `cover_image`, and `canonical_url` set to the post so search engines credit
+  the original (always pasted since 0.5.5, #71). Its row in Where posts go can limit it
   to categories. Hashnode could work the same way if wanted.
 - **Where posts go** (#51): one rule per network, all posts, only chosen
   categories or off, with a quick switch for every post to every network.
