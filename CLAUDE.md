@@ -4,7 +4,8 @@ Slug `nhrrob-social-share` · display name
 "NHR Social Share – Share Buttons & Social Preview Images" ·
 menu label **Social Share** (Settings → Social Share; never "NHR" in the UI).
 
-Version 0.5, public, prepared for WordPress.org (2026-12-20), not listed there yet.
+Version 0.5, public, approved by WordPress.org (2026-12-26);
+0.5.6 is the first version to go there.
 The code came out of the
 blog's site plugin (nhrrob/nazmulrobin_blog), which requires this plugin by
 its release tags with Composer, so a release here reaches the live blog in its
@@ -23,6 +24,8 @@ next Composer update.
 ## Issues
 
 - **Start from an issue labelled `help wanted`.** Robin adds that label after checking an issue: it is wanted and ready to build. An issue without it is still an idea, often one an AI tool suggested, and may change or be closed, so ask on the issue before starting. Every new issue without `help wanted` gets `needs-triage` on its own (`.github/workflows/triage.yml`).
+- **Pull requests go into `dev`.** A release takes `dev` into `main`, the default branch, which is tagged.
+- **Issues close at release, not at the merge.** On the merge into `dev`, each issue the pull request closes ("Closes #N") stays open and gets `merged-to-dev` in place of `help wanted` and `needs-triage`, on its own (`.github/workflows/merged-to-dev.yml`). When something can only be checked on a live site, the issue also gets an "After release" checklist. The release closes it ("Releases", step 4).
 - **Reviews:** with the shared `review-pr` skill; this repo's branch, blockers and commands are under "Reviews" below. Robin merges.
 
 ## Rules
@@ -71,8 +74,10 @@ assets/            buttons.css and buttons.js (front end), hand.js (Posts list),
 admin/src/         React: index.js + app.js + screens/ (Buttons, Previews, Linkedin, Hand, Results), editor.js (the editor panel)
 admin/build/       compiled, committed
 tests/             PHPUnit + WP_Mock
-.github/workflows/php.yml      PHPCS, then per PHP version: syntax, unit tests, smoke test in a real WordPress
+.github/workflows/php.yml      the committed autoloader, PHPCS, then per PHP version: syntax, unit tests, smoke test in a real WordPress
 .github/workflows/plugin-check.yml  WordPress.org's Plugin Check on the files the zip holds
+.github/workflows/triage.yml         a new issue without `help wanted` gets `needs-triage`
+.github/workflows/merged-to-dev.yml  labels the issues a pull request merged into dev closes
 .github/workflows/deploy-on-pushing-a-new-tag.yml           a v<version> tag sends the release to WordPress.org (SVN) and makes the GitHub release
 .github/workflows/deploy-readme-asset-on-pushing-on-trunk.yml  a push to trunk updates only the readme and the listing's images
 .wordpress-org/    icon, banners and screenshots of the WordPress.org listing
@@ -109,26 +114,32 @@ and commit `admin/build`; after a new class run `composer dump-autoload
 Releases are made by hand, as in NHR Post Insights; nothing is tagged on a
 version change.
 
-1. On a branch: raise `Version` in the header and `VERSION`, `Stable tag` and
+1. On `dev`: raise `Version` in the header and `VERSION`, `Stable tag` and
    `package.json`'s `version`, and add a `= x.y.z =` section under
-   `== Changelog ==` in `readme.txt`. Merge it into `main`.
+   `== Changelog ==` in `readme.txt`. Its lines and Props come from the open
+   `merged-to-dev` issues and their pull requests. Open a pull request from
+   `dev` into `main` titled "Release x.y.z", and merge it once CI is green and
+   Robin says to release.
 2. Tag `main` and push the tag: `git tag v<version> && git push origin
    v<version>`. The tag push, not a GitHub release, runs
    `deploy-on-pushing-a-new-tag.yml`, which sends the version to WordPress.org
    with the `SVN_USERNAME` and `SVN_PASSWORD` secrets, and makes the GitHub
-   release with that version's changelog; don't make one by hand. Until
-   WordPress.org approves the plugin and the secrets are set, the deploy job
-   fails; the GitHub release and the tag still work for the blog.
+   release with that version's changelog; don't make one by hand.
 3. To change only the readme or the listing's images, push to `trunk`
-   (`deploy-readme-asset-on-pushing-on-trunk.yml`). Bring `trunk` up to
-   `main` after each release.
+   (`deploy-readme-asset-on-pushing-on-trunk.yml`). Bring `trunk` and
+   `dev` up to `main` after each release.
+4. Close the released issues: `gh issue list --label merged-to-dev --state
+   open`. For each, run its "After release" checklist, if it has one, on a live
+   site with the new version, then close it with "Released in x.y.z." and
+   remove the label. An issue whose check fails stays open with a comment
+   saying what failed.
 
 The blog requires the plugin by these tags with Composer, so a release
 reaches it in Dependabot's next pull request.
 
 ## Branches and pull requests
 
-Work on a branch, open a pull request into `main`. Follow
+Work on a branch, open a pull request into `dev`. Follow
 `.github/pull_request_template.md`. No AI tool attribution in descriptions or
 commits.
 Leave the template's "AI assistance" section empty. Commit and push only when asked.
@@ -137,7 +148,7 @@ Leave the template's "AI assistance" section empty. Commit and push only when as
 
 A pull request is reviewed with the shared `review-pr` skill from the `nhrrob` Claude Code marketplace (`nhrrob/.github`, turned on in `.claude/settings.json`). Robin merges. What this repo adds:
 
-- **Branch:** pull requests go into `main`. Merging into `main` closes the issue.
+- **Branch:** pull requests go into `dev`; only the release pull request goes from `dev` into `main`. The issue stays open until the release ("Issues" above).
 - **Blockers:** sign-in, permissions and capability checks, nonces, REST routes, file actions, deleting data, secrets, and anything that runs on every request.
 - **Commands:** the lint, coding-standards and test commands in this file.
 - **A "no"** is recorded in `.ai/PRD.md` and `docs/DECISIONS.md`.

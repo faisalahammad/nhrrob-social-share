@@ -2,6 +2,32 @@
 
 One section per working session, newest first. Decisions are in [`DECISIONS.md`](DECISIONS.md).
 
+## 2026-12-26
+
+### Approved by WordPress.org
+
+- The plugin is approved and its SVN folder exists. The deploys of v0.5.5 and v0.5.6 failed only because the folder was not there yet. The plugin's code has not changed since v0.5.6, so that version's deploy is run again; no new version is needed.
+- Checked on v0.5.6: the committed autoloader, PHPCS, 35 unit tests, JS lint, a rebuild that gives the same files, the prerelease check on nhrrob-staging.test, and Plugin Check there with no errors or warnings. In a browser on nhrrob-dev.test and nhrrob-staging.test: every tab, saving, the dark theme, the Posts list links, the editor panel and the buttons on a post.
+- On a clean WordPress 7.2 with the built zip: the plugin made no outside request, and deleting it left no option, meta or table.
+- Not checked: a real LinkedIn connection and share (no test app).
+- Screenshot 5 of the listing is new: it still described how dev.to worked before 0.5.5.
+- 0.5.6 is live on WordPress.org since 2026-12-26, and the Playground preview opens the settings screen.
+- A new listing banner (DECISIONS, 2026-12-26). Pushed through `trunk` (SVN revision 3892955), but the listing still pointed to the old image 14 minutes later, so 0.5.7 is released to make WordPress.org read the plugin again. No code changed.
+- A `dev` branch and the `merged-to-dev` label, as in the other NHR plugins (#58), and CI checks the committed autoloader (#75).
+
+### The committed autoloader, again (0.5.6)
+
+- 0.5.5 had the same fault as 0.5.1: its release commit was made with `git commit -a` after `composer install`, so `vendor/composer/` listed the development packages, and a Composer install from the tag stopped with a fatal error. Found on the blog's local site before it was deployed. 0.5.6 puts `vendor/` back.
+- The prerelease check cannot see this: it runs `composer install --no-dev` first, as the WordPress.org deploy does. Check a plain clone of the release commit too: `php -r 'require "vendor/autoload.php";'`.
+
+## 2026-12-25
+
+### dev.to: a short post lost its cover and its opening (#71)
+
+- A post under 8,000 characters of address was sent through `dev.to/new?prefill=`, a longer one was pasted. Only the pasted ones kept the cover and canonical URL. On 2026-12-25 a short post with a table also lost everything above the table's divider row.
+- Every post is now copied to paste in. The tests cover a short post with a table.
+- Left for #50: `published: true` in the copy, and the "Originally published at" line.
+
 ## 2026-12-24
 
 - The "Shared on" box says what it is for and shows the form of address to paste for each network (#55). Moving it into the editor panel and filling it on automatic shares are left open.

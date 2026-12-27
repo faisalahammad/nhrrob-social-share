@@ -4,7 +4,7 @@ Tags: social share, linkedin, open graph, share buttons, privacy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.5
+Stable tag: 0.5.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,8 +29,8 @@ There is no service in between: LinkedIn is connected through your own app, and 
 
 ### For you
 - **LinkedIn**: connect your own LinkedIn app and share each post to your profile, automatically when it is first published or from the Posts list. The keys and the token stay on your site.
-- **Share by hand** where an API costs money or is not allowed: X, Facebook, Reddit, Medium and dev.to open from the Posts list with the post filled in. What a page cannot take in its address (Facebook's text, Medium's link, a long post for dev.to) is copied for you to paste. Used links say "again", and the post's "Shared on" box keeps where it was posted.
-- **dev.to** gets the whole post in Markdown, unpublished for you to check, and the post's address is copied for dev.to's Canonical URL, so search engines credit the original. Choose which categories go there.
+- **Share by hand** where an API costs money or is not allowed: X, Facebook, Reddit, Medium and dev.to open from the Posts list with the post filled in. What a page cannot take in its address (Facebook's text, Medium's link, the post for dev.to) is copied for you to paste. Used links say "again", and the post's "Shared on" box keeps where it was posted.
+- **dev.to** gets the whole post in Markdown, copied for you to paste, unpublished until you have checked it. Its cover image and canonical URL go with it, so search engines credit the original. Choose which categories go there.
 - **Reddit targets**: default subreddits and your own profile (u/name) for every post, or a post's own list.
 - **A Social Share panel** in the post editor for the post's LinkedIn text, its Facebook text (the LinkedIn text when empty), its X text with a 280-character count, its Reddit targets and its LinkedIn layout.
 
@@ -86,9 +86,16 @@ Its settings, the LinkedIn connection and the share texts and history it kept wi
 
 == Changelog ==
 
-= 0.5.5 - 20/12/2026 =
+= 0.5.7 - 26/12/2026 =
+* Improved: A new banner on the plugin's WordPress.org page. Nothing changes on your site
+
+= 0.5.6 - 26/12/2026 =
+* Fixed: A site that installed 0.5.5 with Composer stopped with an error
+
+= 0.5.5 - 25/12/2026 =
 * Improved: The plugin's name now says what it does: NHR Social Share – Share Buttons & Social Preview Images
 * Improved: You can dismiss the notice about a LinkedIn connection that is about to expire
+* Fixed: "Copy to dev.to" left out the cover image and the canonical URL of a short post, and cut the text above a table. Every post is now copied whole, to paste into dev.to's editor
 * Fixed: The share texts you write for a post could be read by visitors through your site's public data feed
 * Fixed: Deleting the plugin on a network of more than 100 sites left its settings behind on some of them
 * Developers: The filter that moves the screen under another menu is now `nhrrob_admin_parent_menu`

@@ -177,7 +177,7 @@ class RowActions {
 	 * Where a used link goes: the network's address as Links built it, or
 	 * empty when it is not on one of the networks. Not wp_safe_redirect(),
 	 * which removes every encoded line break (%0A) from the address, so the
-	 * dev.to Markdown and the X text would lose theirs. Links encodes each
+	 * X text would lose its own. Links encodes each
 	 * address with rawurlencode(), so it holds no raw line break, the thing
 	 * WordPress guards against; any is removed here all the same.
 	 *

@@ -21,15 +21,10 @@ defined( 'ABSPATH' ) || exit;
  * an app post to a personal profile, Medium takes no new integrations and
  * Reddit approves each app by hand; dev.to's API needs a key of each author.
  * Each link opens the network's own page, where the author presses Post. What
- * a page cannot be given in its address (Facebook's text, Medium's link, a
- * long post for dev.to) is copied to the clipboard on the click.
+ * a page cannot be given in its address (Facebook's text, Medium's link, the
+ * post for dev.to) is copied to the clipboard on the click.
  */
 class Links {
-
-	/**
-	 * The longest dev.to address that is filled in; a longer post is copied instead.
-	 */
-	const DEVTO_MAX = 8000;
 
 	/**
 	 * Every link for a post, keyed by the network's name in the admin address.
@@ -103,27 +98,22 @@ class Links {
 	}
 
 	/**
-	 * The dev.to link: its editor, filled in with the post as Markdown and
-	 * left unpublished for the author to check. dev.to's editor ignores the
-	 * canonical URL of a prefilled post, so the click copies the post's
-	 * address to paste under Advanced Options. dev.to sits behind a CDN that
-	 * refuses addresses over 8 KB, so a longer post opens an empty editor and
-	 * the click copies the Markdown to paste in.
+	 * The dev.to link: an empty editor, and the click copies the whole post
+	 * as Markdown to paste in. Not `dev.to/new?prefill=`: dev.to's default
+	 * editor takes only the title and tags from it, drops the cover and the
+	 * canonical URL, and keeps only the text after the last `---`, so a table
+	 * cut off everything above it.
 	 *
 	 * @param \WP_Post $post Post.
 	 * @return array
 	 */
 	private static function devto( $post ) {
-		$markdown = Markdown::post( $post );
-		$url      = 'https://dev.to/new?prefill=' . rawurlencode( $markdown );
-		$long     = strlen( $url ) > self::DEVTO_MAX;
-
 		return self::link(
-			$long ? 'https://dev.to/new' : $url,
+			'https://dev.to/new',
 			__( 'Copy to dev.to', 'nhrrob-social-share' ),
 			__( 'Copy to dev.to again', 'nhrrob-social-share' ),
 			__( 'Copied to dev.to', 'nhrrob-social-share' ),
-			$long ? $markdown : get_permalink( $post )
+			Markdown::post( $post )
 		);
 	}
 
