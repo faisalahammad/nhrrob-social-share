@@ -7,7 +7,7 @@ use WP_Mock;
 
 /**
  * A used link goes on to the network's address with its encoded line breaks,
- * which dev.to's Markdown and the X text need, and only to the networks.
+ * which the X text needs, and only to the networks.
  */
 class RowActionsTest extends TestCase {
 
@@ -22,7 +22,7 @@ class RowActionsTest extends TestCase {
 	}
 
 	public function test_the_encoded_line_breaks_are_kept() {
-		$url = 'https://dev.to/new?prefill=' . rawurlencode( "---\ntitle: \"A post\"\n---\n\nText." );
+		$url = 'https://x.com/intent/post?text=' . rawurlencode( "One line.\n\nAnother." );
 
 		$this->assertSame( $url, RowActions::location( $url ) );
 		$this->assertStringContainsString( '%0A', RowActions::location( $url ) );

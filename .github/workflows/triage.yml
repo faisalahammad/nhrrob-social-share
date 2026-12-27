@@ -1,7 +1,7 @@
 name: Triage
 
 # Every new issue without `help wanted` gets `needs-triage`. Robin adds
-# `help wanted` after checking an issue (CLAUDE.md, "How we like changes").
+# `help wanted` after checking an issue (CLAUDE.md, "Issues").
 on:
   issues:
     types: [opened]

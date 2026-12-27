@@ -67,13 +67,10 @@ between. It grew out of the blog's own needs (nazmulrobin.com/blog, 1.10.0 to
   list. The article id and URL are saved with the post (and its "Shared on"
   box); a saved id stops a second publish; a failure is retried once, kept on
   the post and shown in the Posts list. Without a key, "Copy to dev.to" opens
-  dev.to's editor with the post as Markdown (made from its HTML, or given
-  through `nhrrob_social_share_markdown`), unpublished, with `canonical_url`
-  set to the post so search engines credit the original. dev.to's editor
-  takes only the title and tags from a prefilled post, so the click also
-  copies the post's address for its Canonical URL (0.5.4). A post whose
-  address would pass 8,000 characters (dev.to's CDN refuses longer ones)
-  opens an empty editor and its Markdown is copied. Off until chosen; the
+  dev.to's empty editor and copies the post as Markdown (made from its HTML,
+  or given through `nhrrob_social_share_markdown`) to paste in, unpublished,
+  with `cover_image`, and `canonical_url` set to the post so search engines
+  credit the original (always pasted since 0.5.5, #71). Off until chosen; the
   categories keep posts that are not for developers off it. Hashnode could
   work the same way if wanted.
 - **Reddit targets** in the settings: default subreddits and/or the

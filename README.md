@@ -30,7 +30,7 @@ class, run `composer dump-autoload --no-dev`.
 
 ## Releases
 
-By hand: raise the version, merge into `main`, then push the tag
+By hand: raise the version on `dev`, merge `dev` into `main`, then push the tag
 `v<version>`. The tag push sends it to WordPress.org and makes the GitHub
 release. A push to `trunk` updates only the readme and the listing's images. The steps are
 in [`CLAUDE.md`](CLAUDE.md#releases).
