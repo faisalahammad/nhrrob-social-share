@@ -60,7 +60,8 @@ next Composer update.
 nhrrob-social-share.php   main class, constants, FEATURES (each class's init())
 uninstall.php             deletes the options and post meta, per site
 includes/
-  Options.php      the settings option: buttons, previews, card colours, hand networks, Reddit targets, rotate, dev.to categories
+  Options.php      the settings option: buttons, previews, card colours, hand networks, Reddit targets, layouts that take turns, title, hashtags, utm, dev.to categories
+  Caption.php      the title and hashtags added to a caption, and the link tagged with its network
   Keys.php         every post meta key, in one place
   Admin.php        Settings → Social Share (mount point, boot data), the Posts list script
   Rest.php         GET/POST /settings, GET /results (manage_options)
@@ -91,7 +92,7 @@ docs/wporg/        their sources: sample/ (throwaway site), capture.mjs, frame.h
 - filter `nhrrob_social_share_card_label` (label, post): the bottom-left line of the card; the first category by default (the blog gives the series).
 - filter `nhrrob_social_share_linkedin_redirect_uri` (url): the redirect URL registered in the LinkedIn app (the blog keeps its old one).
 - filter `nhrrob_social_share_picture` (source, post): `featured` or `card`, the picture of a post that has a featured image (its shares and og:image). For an add-on.
-- filter `nhrrob_social_share_text` (text, post, network): a share's text on `linkedin`, `facebook` or `x`, before the layout adds the link. For an add-on.
+- filter `nhrrob_social_share_text` (text, post, network): a share's text on `linkedin`, `facebook` or `x`, before the title, the link and the hashtags are added. For an add-on.
 - filter `nhrrob_social_share_results` (results): the Results tables; an add-on appends to `networks` (optional `column`, `icon`). `Stats\Visits::rows()` takes its own keys for that. For an add-on.
 - filter `nhrrob_social_share_markdown` (markdown, post): a post's Markdown body on dev.to, made from its HTML; a site that keeps its posts as Markdown can give its own.
 - action `nhrrob_social_share_shared` (post_id, network): after a LinkedIn share, and each time a share-by-hand link is used. For an add-on.

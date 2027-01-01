@@ -1,7 +1,7 @@
 /**
  * Share by hand: the networks whose own page opens from the Posts list with
  * the post filled in, the default Reddit targets, the categories that go to
- * dev.to, and the rotating layouts.
+ * dev.to, the layouts that take turns, and what is added to a caption.
  */
 import { useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
@@ -53,12 +53,36 @@ const NETWORKS = [
 	],
 ];
 
+const LAYOUTS = [
+	[
+		'a',
+		__( 'Link card', 'nhrrob-social-share' ),
+		__( 'The network draws a card from the link.', 'nhrrob-social-share' ),
+	],
+	[
+		'b',
+		__( 'Picture, link in the text', 'nhrrob-social-share' ),
+		__( 'The link ends the caption.', 'nhrrob-social-share' ),
+	],
+	[
+		'c',
+		__( 'Picture, link in the first comment', 'nhrrob-social-share' ),
+		__(
+			'On X: text only, with the link in a reply.',
+			'nhrrob-social-share'
+		),
+	],
+];
+
 export default function Hand( { state, save, saving } ) {
 	const [ hand, setHand ] = useState( state.settings.hand );
 	const [ reddit, setReddit ] = useState(
 		state.settings.reddit.join( ', ' )
 	);
-	const [ rotate, setRotate ] = useState( state.settings.rotate );
+	const [ layouts, setLayouts ] = useState( state.settings.layouts );
+	const [ title, setTitle ] = useState( state.settings.title );
+	const [ hashtags, setHashtags ] = useState( state.settings.hashtags );
+	const [ utm, setUtm ] = useState( state.settings.utm );
 	const [ devto, setDevto ] = useState( state.settings.devto );
 
 	const toggleCategory = ( id ) =>
@@ -66,6 +90,13 @@ export default function Hand( { state, save, saving } ) {
 			devto.includes( id )
 				? devto.filter( ( n ) => n !== id )
 				: [ ...devto, id ]
+		);
+
+	const toggleLayout = ( name ) =>
+		setLayouts(
+			layouts.includes( name )
+				? layouts.filter( ( n ) => n !== name )
+				: [ ...layouts, name ]
 		);
 
 	const toggle = ( name ) =>
@@ -144,29 +175,112 @@ export default function Hand( { state, save, saving } ) {
 					icon="results"
 				>
 					<div className={ P + 'choices' }>
-						<label htmlFor={ P + 'rotate' }>
-							<input
-								id={ P + 'rotate' }
-								type="checkbox"
-								checked={ rotate }
-								onChange={ () => setRotate( ! rotate ) }
-							/>
-							<span>
-								{ __(
-									'Take turns between three layouts',
-									'nhrrob-social-share'
-								) }
-								<small>
-									{ __(
-										'On LinkedIn, X and Facebook: A link card; B picture, link in the text; C picture, link in the first comment (on X, in a reply). Results shows which brings readers. Off: always A.',
-										'nhrrob-social-share'
-									) }
-								</small>
-							</span>
-						</label>
+						{ LAYOUTS.map( ( [ name, label, help ] ) => (
+							<label
+								key={ name }
+								htmlFor={ P + 'layout-' + name }
+							>
+								<input
+									id={ P + 'layout-' + name }
+									type="checkbox"
+									checked={ layouts.includes( name ) }
+									onChange={ () => toggleLayout( name ) }
+								/>
+								<span>
+									{ label }
+									<small>{ help }</small>
+								</span>
+							</label>
+						) ) }
 					</div>
+					<Note>
+						{ __(
+							'For LinkedIn, X and Facebook. The ones ticked take turns; tick one to use it every time. Results shows which brings readers. None ticked: link card.',
+							'nhrrob-social-share'
+						) }
+					</Note>
 				</Panel>
 			</div>
+			<Panel
+				title={ __( 'Captions', 'nhrrob-social-share' ) }
+				icon="share"
+			>
+				<div className={ P + 'choices' }>
+					<label htmlFor={ P + 'title' }>
+						<input
+							id={ P + 'title' }
+							type="checkbox"
+							checked={ title }
+							onChange={ () => setTitle( ! title ) }
+						/>
+						<span>
+							{ __(
+								'Start with the post’s title',
+								'nhrrob-social-share'
+							) }
+							<small>
+								{ __(
+									'So people see what the post is about. On X only when it fits.',
+									'nhrrob-social-share'
+								) }
+							</small>
+						</span>
+					</label>
+					<label htmlFor={ P + 'utm' }>
+						<input
+							id={ P + 'utm' }
+							type="checkbox"
+							checked={ utm }
+							onChange={ () => setUtm( ! utm ) }
+						/>
+						<span>
+							{ __(
+								'Add the network’s name to the link',
+								'nhrrob-social-share'
+							) }
+							<small>
+								{ __(
+									'Adds utm_source and utm_medium, so visits from phone apps are counted for the right network. Needs NHR Post Insights 0.7.0 or another analytics tool that reads them.',
+									'nhrrob-social-share'
+								) }
+							</small>
+						</span>
+					</label>
+				</div>
+				<Field
+					id={ P + 'hashtags' }
+					label={ __(
+						'Hashtags from the post’s tags',
+						'nhrrob-social-share'
+					) }
+					help={ __(
+						'At the end of the caption. A caption with hashtags of its own keeps only those.',
+						'nhrrob-social-share'
+					) }
+				>
+					<select
+						id={ P + 'hashtags' }
+						className={ P + 'input' }
+						value={ hashtags }
+						onChange={ ( e ) =>
+							setHashtags( Number( e.target.value ) )
+						}
+					>
+						<option value={ 0 }>
+							{ __( 'None', 'nhrrob-social-share' ) }
+						</option>
+						<option value={ 1 }>
+							{ __( '1 at most', 'nhrrob-social-share' ) }
+						</option>
+						<option value={ 2 }>
+							{ __( '2 at most', 'nhrrob-social-share' ) }
+						</option>
+						<option value={ 3 }>
+							{ __( '3 at most', 'nhrrob-social-share' ) }
+						</option>
+					</select>
+				</Field>
+			</Panel>
 			{ hand.includes( 'devto' ) && (
 				<Panel
 					title={ __( 'Posts for dev.to', 'nhrrob-social-share' ) }
@@ -204,7 +318,10 @@ export default function Hand( { state, save, saving } ) {
 								.split( ',' )
 								.map( ( s ) => s.trim() )
 								.filter( Boolean ),
-							rotate,
+							layouts,
+							title,
+							hashtags,
+							utm,
 							devto,
 						} ).then( ( next ) =>
 							next

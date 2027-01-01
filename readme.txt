@@ -4,7 +4,7 @@ Tags: social share, linkedin, open graph, share buttons, privacy
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.7
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,7 +18,7 @@ Share your posts and see which shares bring readers back. Share buttons without 
 You share every post, but which shares bring readers to your site? NHR Social Share helps you share your posts, and shows you what works.
 
 ### See what brings readers back
-- **Three layouts take turns** on LinkedIn, X and Facebook: a link card, a picture with the link in the text, and a picture with the link in the first comment (on X, text with the link in a reply).
+- **Three layouts take turns** on LinkedIn, X and Facebook: a link card, a picture with the link in the text, and a picture with the link in the first comment (on X, text with the link in a reply). Keep all three, or only the ones you like.
 - **Results** shows the visits each layout brought in the first 7 days after a share. The visits are counted on your own site by the free [NHR Post Insights](https://wordpress.org/plugins/nhrrob-post-insights/) plugin. Without it, everything else works and Results lists the shares only.
 
 There is no service in between: LinkedIn is connected through your own app, and every other network opens in your browser.
@@ -31,6 +31,7 @@ There is no service in between: LinkedIn is connected through your own app, and 
 - **LinkedIn**: connect your own LinkedIn app and share each post to your profile, automatically when it is first published or from the Posts list. The keys and the token stay on your site.
 - **Share by hand** where an API costs money or is not allowed: X, Facebook, Reddit, Medium and dev.to open from the Posts list with the post filled in. What a page cannot take in its address (Facebook's text, Medium's link, the post for dev.to) is copied for you to paste. Used links say "again", and the post's "Shared on" box keeps where it was posted.
 - **dev.to** gets the whole post in Markdown, copied for you to paste, unpublished until you have checked it. Its cover image and canonical URL go with it, so search engines credit the original. Choose which categories go there.
+- **Captions** can start with the post's title and end with hashtags from its tags. Both are off until you turn them on.
 - **Reddit targets**: default subreddits and your own profile (u/name) for every post, or a post's own list.
 - **A Social Share panel** in the post editor for the post's LinkedIn text, its Facebook text (the LinkedIn text when empty), its X text with a 280-character count, its Reddit targets and its LinkedIn layout.
 
@@ -82,6 +83,12 @@ Its settings, the LinkedIn connection and the share texts and history it kept wi
 7. The whole screen has a dark theme.
 
 == Changelog ==
+
+= 0.6.0 - 02/01/2027 =
+* Added: Captions on LinkedIn, Facebook and X can start with the post's title, so people see what the post is about
+* Added: Up to three hashtags from the post's tags at the end of a caption
+* Added: Shared links can carry the network's name, so visits from phone apps are counted for the right network. Needs NHR Post Insights 0.7.0
+* Changed: Choose which layouts take turns, or use one every time. Before, it was all three or only the link card. Your choice is kept
 
 = 0.5.7 - 26/12/2026 =
 * Improved: A new banner on the plugin's WordPress.org page. Nothing changes on your site

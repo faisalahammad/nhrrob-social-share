@@ -72,8 +72,8 @@ class Layout {
 	/**
 	 * A post's layout on a network: the one saved when its link was first
 	 * used, else B when the text has a link of its own (so the share never
-	 * carries two), else the layout used least so far, or A when the layouts
-	 * do not take turns.
+	 * carries two), else the layout used least so far among the settings'
+	 * layouts.
 	 *
 	 * @param int    $post_id  Post ID.
 	 * @param string $network  `x` or `facebook`.
@@ -91,7 +91,7 @@ class Layout {
 			return 'b';
 		}
 
-		return Options::get()['rotate'] ? Pattern::pick( self::counts( $network ) ) : 'a';
+		return Pattern::pick( self::counts( $network ), Options::get()['layouts'] );
 	}
 
 	/**

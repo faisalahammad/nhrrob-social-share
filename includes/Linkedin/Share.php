@@ -7,6 +7,7 @@
 
 namespace NHRRob\SocialShare\Linkedin;
 
+use NHRRob\SocialShare\Caption;
 use NHRRob\SocialShare\Keys;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -97,13 +98,15 @@ class Share {
 		}
 
 		/**
-		 * A share's text, before the layout adds the link or a line pointing to it.
+		 * A share's text, before the settings add the title and the layout adds the link or a line pointing to it.
 		 *
 		 * @param string   $text    The text.
 		 * @param \WP_Post $post    The post.
 		 * @param string   $network `linkedin`, `facebook` or `x`.
 		 */
-		return trim( (string) apply_filters( 'nhrrob_social_share_text', trim( $text ), $post, $network ) );
+		$text = trim( (string) apply_filters( 'nhrrob_social_share_text', trim( $text ), $post, $network ) );
+
+		return Caption::with_title( $text, $post, $network );
 	}
 
 	/**
@@ -123,7 +126,7 @@ class Share {
 		if ( 'a' === $pattern ) {
 			$media = array(
 				'status'      => 'READY',
-				'originalUrl' => get_permalink( $post ),
+				'originalUrl' => Caption::link( $post, 'linkedin' ),
 				'title'       => array( 'text' => $title ),
 				'description' => array( 'text' => html_entity_decode( wp_strip_all_tags( get_the_excerpt( $post ) ), ENT_QUOTES, 'UTF-8' ) ),
 			);
@@ -135,7 +138,7 @@ class Share {
 			}
 
 			$content = array(
-				'shareCommentary'    => array( 'text' => $text ),
+				'shareCommentary'    => array( 'text' => Caption::with_hashtags( $text, $post, 'linkedin' ) ),
 				'shareMediaCategory' => 'ARTICLE',
 				'media'              => array( $media ),
 			);
@@ -149,11 +152,11 @@ class Share {
 			if ( 'c' === $pattern ) {
 				$text .= "\n\n" . __( 'Link in the first comment.', 'nhrrob-social-share' );
 			} elseif ( ! $own_link ) {
-				$text .= "\n\n" . get_permalink( $post );
+				$text .= "\n\n" . Caption::link( $post, 'linkedin' );
 			}
 
 			$content = array(
-				'shareCommentary'    => array( 'text' => $text ),
+				'shareCommentary'    => array( 'text' => Caption::with_hashtags( $text, $post, 'linkedin' ) ),
 				'shareMediaCategory' => $asset ? 'IMAGE' : 'NONE',
 			);
 
@@ -200,7 +203,7 @@ class Share {
 				'object'  => $share,
 				'message' => array(
 					/* translators: %s: post URL */
-					'text' => sprintf( __( 'The full post: %s', 'nhrrob-social-share' ), get_permalink( $post ) ),
+					'text' => sprintf( __( 'The full post: %s', 'nhrrob-social-share' ), Caption::link( $post, 'linkedin' ) ),
 				),
 			)
 		);
