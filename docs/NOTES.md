@@ -2,6 +2,11 @@
 
 One section per working session, newest first. Decisions are in [`DECISIONS.md`](DECISIONS.md).
 
+## 2027-01-02
+
+- 0.6.0: the title on top of a caption (#85), hashtags (#86), links that name their network (#84) and the choice of layouts (#87). Checked on nhrrob-dev.test: the settings in light and dark, the Facebook, X and Reddit links, and a saved on/off setting carried over.
+- Not checked: a real LinkedIn share (no test app).
+
 ## 2026-12-26
 
 ### Approved by WordPress.org

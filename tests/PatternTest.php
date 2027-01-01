@@ -26,6 +26,13 @@ class PatternTest extends TestCase {
 		$this->assertSame( 'b', Pattern::pick( [ 'a' => 2, 'b' => 1, 'c' => 2 ] ) );
 	}
 
+	public function test_only_the_chosen_patterns_take_turns() {
+		$this->assertSame( 'b', Pattern::pick( [ 'a' => 0, 'b' => 5, 'c' => 5 ], [ 'b', 'c' ] ) );
+		$this->assertSame( 'c', Pattern::pick( [ 'a' => 0, 'b' => 6, 'c' => 5 ], [ 'b', 'c' ] ) );
+		$this->assertSame( 'b', Pattern::pick( [ 'b' => 9 ], [ 'b' ] ) );
+		$this->assertSame( 'a', Pattern::pick( [ 'b' => 9 ], [] ) );
+	}
+
 	public function test_a_saved_pattern_wins() {
 		$this->assertSame( 'c', Pattern::of( [ 'id' => 'urn:li:share:1', 'time' => 5, 'pattern' => 'c' ] ) );
 	}

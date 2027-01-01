@@ -32,7 +32,10 @@ class OptionsTest extends TestCase {
 		$this->assertSame( Options::HAND_DEFAULT, $settings['hand'] );
 		$this->assertSame( [], $settings['devto'] );
 		$this->assertSame( [], $settings['reddit'] );
-		$this->assertTrue( $settings['rotate'] );
+		$this->assertSame( [ 'a', 'b', 'c' ], $settings['layouts'] );
+		$this->assertFalse( $settings['title'] );
+		$this->assertSame( 0, $settings['hashtags'] );
+		$this->assertFalse( $settings['utm'] );
 	}
 
 	public function test_unknown_values_are_dropped_and_order_is_kept() {
@@ -42,7 +45,8 @@ class OptionsTest extends TestCase {
 				'previews' => 'sometimes',
 				'card'     => [ 'background' => '#ffffff', 'text' => 'red', 'extra' => '#000000' ],
 				'hand'     => [],
-				'rotate'   => false,
+				'layouts'  => [ 'c', 'z', 'b' ],
+				'hashtags' => 9,
 				'devto'    => [ '3', 3, 'news', 0, 12 ],
 			]
 		);
@@ -53,8 +57,15 @@ class OptionsTest extends TestCase {
 		$this->assertSame( Options::CARD['text'], $settings['card']['text'] );
 		$this->assertArrayNotHasKey( 'extra', $settings['card'] );
 		$this->assertSame( [], $settings['hand'] );
-		$this->assertFalse( $settings['rotate'] );
+		$this->assertSame( [ 'b', 'c' ], $settings['layouts'] );
+		$this->assertSame( 3, $settings['hashtags'] );
 		$this->assertSame( [ 3, 12 ], $settings['devto'] );
+	}
+
+	public function test_layouts_follow_the_old_switch_until_they_are_saved() {
+		$this->assertSame( [ 'a' ], Options::clean( [ 'rotate' => false ] )['layouts'] );
+		$this->assertSame( Options::LAYOUTS, Options::clean( [ 'rotate' => true ] )['layouts'] );
+		$this->assertSame( [ 'b' ], Options::clean( [ 'rotate' => false, 'layouts' => [ 'b' ] ] )['layouts'] );
 	}
 
 	public function test_reddit_targets_are_subreddits_and_profiles() {

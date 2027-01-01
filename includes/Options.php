@@ -35,6 +35,16 @@ class Options {
 	const HAND_DEFAULT = [ 'x', 'facebook', 'reddit', 'medium' ];
 
 	/**
+	 * The layouts a share on LinkedIn, X and Facebook can take (`Linkedin\Pattern`).
+	 */
+	const LAYOUTS = [ 'a', 'b', 'c' ];
+
+	/**
+	 * The most hashtags a caption gets.
+	 */
+	const MAX_HASHTAGS = 3;
+
+	/**
 	 * Colours of the drawn card, as #rrggbb.
 	 */
 	const CARD = [
@@ -84,13 +94,19 @@ class Options {
 			$card[ $key ] = $color ? strtoupper( $color ) : $default;
 		}
 
+		// Before 0.6.0 there was only on (all three) or off (always A).
+		$layouts = isset( $values['layouts'] ) ? $values['layouts'] : ( isset( $values['rotate'] ) && ! $values['rotate'] ? [ 'a' ] : self::LAYOUTS );
+
 		return [
 			'buttons'  => self::subset( isset( $values['buttons'] ) ? $values['buttons'] : self::BUTTONS, self::BUTTONS ),
 			'previews' => isset( $values['previews'] ) && in_array( $values['previews'], [ 'auto', 'on', 'off' ], true ) ? $values['previews'] : 'auto',
 			'card'     => array_intersect_key( $card, self::CARD ),
 			'hand'     => self::subset( isset( $values['hand'] ) ? $values['hand'] : self::HAND_DEFAULT, self::HAND ),
 			'reddit'   => self::reddit_targets( isset( $values['reddit'] ) ? $values['reddit'] : [] ),
-			'rotate'   => ! isset( $values['rotate'] ) || (bool) $values['rotate'],
+			'layouts'  => array_values( array_intersect( self::LAYOUTS, (array) $layouts ) ),
+			'title'    => ! empty( $values['title'] ),
+			'hashtags' => isset( $values['hashtags'] ) ? max( 0, min( self::MAX_HASHTAGS, (int) $values['hashtags'] ) ) : 0,
+			'utm'      => ! empty( $values['utm'] ),
 			'devto'    => self::ids( isset( $values['devto'] ) ? $values['devto'] : [] ),
 		];
 	}
