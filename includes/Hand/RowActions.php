@@ -10,6 +10,7 @@
 
 namespace NHRRob\SocialShare\Hand;
 
+use NHRRob\SocialShare\Caption;
 use NHRRob\SocialShare\Keys;
 use NHRRob\SocialShare\Linkedin\Image;
 
@@ -61,7 +62,7 @@ class RowActions {
 				$actions[ $key ] = self::anchor( $posted[ $network ], $link['done'] );
 
 				if ( 'c' === $link['layout'] ) {
-					$actions[ $key . '_link' ] = self::follow_up( $network, $posted[ $network ], get_permalink( $post ) );
+					$actions[ $key . '_link' ] = self::follow_up( $network, $posted[ $network ], Caption::link( $post, $network ) );
 				}
 
 				continue;

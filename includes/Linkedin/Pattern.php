@@ -42,7 +42,7 @@ class Pattern {
 	/**
 	 * The pattern for a post's share: the post's own choice, else B when its
 	 * text has a link of its own (so the share never carries two), else the
-	 * pattern used least so far, or A when the layouts do not take turns.
+	 * pattern used least so far among the settings' layouts.
 	 *
 	 * @param int  $post_id  Post ID.
 	 * @param bool $own_link Whether the share's text already has a link.
@@ -59,19 +59,21 @@ class Pattern {
 			return 'b';
 		}
 
-		return Options::get()['rotate'] ? self::pick( self::counts() ) : 'a';
+		return self::pick( self::counts(), Options::get()['layouts'] );
 	}
 
 	/**
-	 * The pattern used least, the earliest in ALL on a tie, so they take turns.
+	 * The pattern used least, the earliest on a tie, so they take turns. One
+	 * pattern is used every time; none means A.
 	 *
-	 * @param array $counts Pattern => shares so far.
+	 * @param array $counts   Pattern => shares so far.
+	 * @param array $patterns The patterns that take turns, in order.
 	 * @return string
 	 */
-	public static function pick( $counts ) {
-		$least = self::ALL[0];
+	public static function pick( $counts, $patterns = self::ALL ) {
+		$least = $patterns ? $patterns[0] : 'a';
 
-		foreach ( self::ALL as $pattern ) {
+		foreach ( $patterns as $pattern ) {
 			if ( ( isset( $counts[ $pattern ] ) ? (int) $counts[ $pattern ] : 0 ) < ( isset( $counts[ $least ] ) ? (int) $counts[ $least ] : 0 ) ) {
 				$least = $pattern;
 			}

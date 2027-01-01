@@ -8,6 +8,7 @@
 
 namespace NHRRob\SocialShare\Hand;
 
+use NHRRob\SocialShare\Caption;
 use NHRRob\SocialShare\Keys;
 use NHRRob\SocialShare\Linkedin\Share;
 use NHRRob\SocialShare\Options;
@@ -44,11 +45,11 @@ class Links {
 		$links    = array();
 
 		if ( in_array( 'x', $networks, true ) ) {
-			$links['x'] = self::x( $post, $title, $permalink );
+			$links['x'] = self::x( $post, $title );
 		}
 
 		if ( in_array( 'facebook', $networks, true ) ) {
-			$links['facebook'] = self::facebook( $post, $permalink );
+			$links['facebook'] = self::facebook( $post );
 		}
 
 		$targets = in_array( 'reddit', $networks, true ) ? self::reddit_targets( $post->ID ) : array();
@@ -58,7 +59,7 @@ class Links {
 			$page = $target ? ( 'u' === $target[0] ? 'user/' . substr( $target, 2 ) : $target ) . '/' : '';
 
 			$links[ $target ? str_replace( '/', '_', strtolower( $target ) ) : 'reddit' ] = self::link(
-				'https://www.reddit.com/' . $page . 'submit?url=' . rawurlencode( $permalink ) . '&title=' . rawurlencode( $title ),
+				'https://www.reddit.com/' . $page . 'submit?url=' . rawurlencode( Caption::link( $post, 'reddit' ) ) . '&title=' . rawurlencode( $title ),
 				/* translators: %s: subreddit as r/name, profile as u/name, or Reddit */
 				sprintf( __( 'Share on %s', 'nhrrob-social-share' ), $name ),
 				/* translators: %s: subreddit as r/name, profile as u/name, or Reddit */
@@ -123,12 +124,11 @@ class Links {
 	 * B: the same, with the picture attached by hand. C: no link, which goes
 	 * in a reply once the post is up.
 	 *
-	 * @param \WP_Post $post      Post.
-	 * @param string   $title     The post's title.
-	 * @param string   $permalink The post's address.
+	 * @param \WP_Post $post  Post.
+	 * @param string   $title The post's title.
 	 * @return array
 	 */
-	private static function x( $post, $title, $permalink ) {
+	private static function x( $post, $title ) {
 		$text = (string) get_post_meta( $post->ID, Keys::X_TEXT, true );
 		$text = '' === $text ? $title : $text;
 
@@ -136,13 +136,16 @@ class Links {
 		$text   = trim( (string) apply_filters( 'nhrrob_social_share_text', $text, $post, 'x' ) );
 		$own    = (bool) preg_match( '#https?://#i', $text );
 		$layout = Layout::choose( $post->ID, 'x', $own );
+		$text   = Caption::with_title( $text, $post, 'x' );
 
 		if ( 'c' === $layout ) {
 			$text .= "\n\n" . __( 'Link in the reply.', 'nhrrob-social-share' );
 		}
 
+		$text = Caption::with_hashtags( $text, $post, 'x' );
+
 		// Like the LinkedIn share, a text with its own link is posted as written.
-		$url = 'https://x.com/intent/post?text=' . rawurlencode( $text ) . ( $own || 'c' === $layout ? '' : '&url=' . rawurlencode( $permalink ) );
+		$url = 'https://x.com/intent/post?text=' . rawurlencode( $text ) . ( $own || 'c' === $layout ? '' : '&url=' . rawurlencode( Caption::link( $post, 'x' ) ) );
 
 		return self::link( $url, __( 'Share on X', 'nhrrob-social-share' ), __( 'Share on X again', 'nhrrob-social-share' ), __( 'Shared on X', 'nhrrob-social-share' ), '', $layout );
 	}
@@ -153,23 +156,25 @@ class Links {
 	 * a card. B: the link at the end of the text, and C a line pointing to the
 	 * first comment, both posted with the picture from Facebook's home page.
 	 *
-	 * @param \WP_Post $post      Post.
-	 * @param string   $permalink The post's address.
+	 * @param \WP_Post $post Post.
 	 * @return array
 	 */
-	private static function facebook( $post, $permalink ) {
+	private static function facebook( $post ) {
 		$text   = Share::text( $post, 'facebook' );
 		$own    = (bool) preg_match( '#https?://#i', $text );
 		$layout = Layout::choose( $post->ID, 'facebook', $own );
 		$url    = 'https://www.facebook.com/';
+		$link   = Caption::link( $post, 'facebook' );
 
 		if ( 'a' === $layout ) {
-			$url = 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $permalink );
+			$url = 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode( $link );
 		} elseif ( 'c' === $layout ) {
 			$text .= "\n\n" . __( 'Link in the first comment.', 'nhrrob-social-share' );
 		} elseif ( ! $own ) {
-			$text .= "\n\n" . $permalink;
+			$text .= "\n\n" . $link;
 		}
+
+		$text = Caption::with_hashtags( $text, $post, 'facebook' );
 
 		return self::link( $url, __( 'Share on Facebook', 'nhrrob-social-share' ), __( 'Share on Facebook again', 'nhrrob-social-share' ), __( 'Shared on Facebook', 'nhrrob-social-share' ), $text, $layout );
 	}

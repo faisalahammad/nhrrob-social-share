@@ -77,6 +77,9 @@ between. It grew out of the blog's own needs (nazmulrobin.com/blog, 1.10.0 to
   comment (X: in a reply). Each post takes the one used least, or a forced
   one; the Posts list helps with each (download picture, reply with the link,
   copy the link for the comment).
+- **Captions** (0.6.0): which of the layouts take turns, the post's title on
+  top, up to three hashtags from its tags, and links that name their network.
+  All but the layouts are off until chosen.
 - **Results:** visits from each network per layout in the first 7 days after
   a share, from NHR Post Insights when it is active.
 

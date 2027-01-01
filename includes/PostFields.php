@@ -121,7 +121,7 @@ class PostFields {
 					'reddit'         => Keys::REDDIT,
 				],
 				'reddit'   => Options::get()['reddit'],
-				'rotate'   => Options::get()['rotate'],
+				'rotate'   => count( Options::get()['layouts'] ) > 1,
 				'linkedin' => Linkedin\Settings::is_connected(),
 			]
 		);
